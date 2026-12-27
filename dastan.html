@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>چه داستانی بخوانم؟</title>
+<meta name="claude:search" content="راهنمای انتخاب رمان و داستان برای دانشجویان. با شش پرسش دربارهٔ فضا، حال، نثر، تلخی، حجم و زبان اصلی، سه کتاب ایرانی یا ترجمه پیشنهاد می‌دهد. شبیه برگه‌دان کتابخانه.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500&family=Noto+Naskh+Arabic:wght@700&display=swap">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#14302b;--mute:#52706a;--line:#b9ccc6;--acc:#14605a;--on:#fff;--stamp:#a8620a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1f1c;--card:#172c28;--ink:#e6f0ed;--mute:#9bb8b1;--line:#33534c;--acc:#6cc7b8;--on:#082521;--stamp:#eeb15c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1f1c;--card:#172c28;--ink:#e6f0ed;--mute:#9bb8b1;--line:#33534c;--acc:#6cc7b8;--on:#082521;--stamp:#eeb15c;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 Vazirmatn,Tahoma,sans-serif}
+main{max-width:34rem;margin:auto;padding:1.5rem 1rem 3rem}
+h1,h3{font-family:"Noto Naskh Arabic",serif;line-height:1.6;margin:0}
+h1{font-size:2rem}
+p{margin:.3rem 0}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:1rem 0}
+legend{font-weight:500;float:right;width:100%;margin-bottom:.5rem}
+.o{clear:both;display:flex;flex-wrap:wrap;gap:.5rem}
+.o input{position:absolute;opacity:0}
+.o span{display:block;border:1px solid var(--line);background:var(--card);border-radius:2rem;padding:.2rem 1rem;cursor:pointer}
+.o input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.o input:focus-visible+span{outline:3px solid var(--stamp);outline-offset:2px}
+button{width:100%;margin-top:1.2rem;padding:.7rem;border:0;border-radius:.4rem;background:var(--acc);color:var(--on);font:500 1.05rem Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--stamp);padding:.8rem 1rem;margin-top:1rem}
+.m{color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<p><a href="./" style="color:var(--acc)">بازگشت به سایت</a></p>
+<h1>چه داستانی بخوانم؟</h1>
+<p class="m">به شش پرسش پاسخ دهید تا سه کتاب پیشنهاد بگیرید.</p>
+<form id="f"></form>
+<section id="r" aria-live="polite"></section>
+</main>
+<script>
+const Q=[
+['g','چه فضایی دوست دارید؟',[['j','جنایی و معمایی'],['s','اجتماعی و خانوادگی'],['r','روان‌کاوانه و فلسفی'],['a','عاشقانه'],['p','سیاسی و تاریخی']]],
+['n','الان به چه چیزی نیاز دارید؟',[['h','امید'],['e','حس عاطفی'],['x','هیجان'],['t','فکر و تأمل']]],
+['l','چه نثر و ساختاری؟',[['1','ساده'],['2','متوسط'],['3','چالشی']]],
+['d','چقدر تلخی را تاب می‌آورید؟',[['1','کم'],['2','متوسط'],['3','زیاد']]],
+['z','چه حجمی؟',[['1','کوتاه'],['2','متوسط'],['3','بلند']]],
+['i','ایرانی یا ترجمه؟',[['1','ایرانی'],['0','ترجمه'],['','فرقی ندارد']]]];
+// عنوان|نویسنده|فضا|نیاز|نثر|تلخی|حجم|ایرانی|چرا
+const B=`قصه‌های مجید|هوشنگ مرادی کرمانی|s|he|1|1|3|1|طنز و مهربانی در دل زندگی سادهٔ یک نوجوان
+شما که غریبه نیستید|هوشنگ مرادی کرمانی|s|he|1|2|2|1|روایتی صمیمی از کودکی دشوار و دوام آوردن
+چراغ‌ها را من خاموش می‌کنم|زویا پیرزاد|sa|et|1|1|2|1|جزئیات زندگی روزمره و صدای درونی یک زن
+عادت می‌کنیم|زویا پیرزاد|sa|he|1|1|2|1|عشق و خانواده با لحنی گرم و روان
+سووشون|سیمین دانشور|ps|et|2|2|3|1|خانه و تاریخ از نگاه زنی که دلیر می‌شود
+چشم‌هایش|بزرگ علوی|ap|et|2|2|2|1|معمای یک تابلو که به عشق و سیاست می‌رسد
+همسایه‌ها|احمد محمود|ps|xt|2|2|3|1|بالیدن یک جوان در روزگار پرتلاطم
+مدیر مدرسه|جلال آل‌احمد|s|t|1|2|1|1|نگاهی تند و کوتاه به نظام اداری و آموزشی
+بوف کور|صادق هدایت|r|t|3|3|1|1|کاوشی در ذهنی آشفته با ساختاری رؤیاگونه
+سمفونی مردگان|عباس معروفی|sr|et|3|3|2|1|فروپاشی یک خانواده از چند زاویهٔ دید
+شازده احتجاب|هوشنگ گلشیری|rp|t|3|3|1|1|زوال یک خاندان در جریان سیال ذهن
+دایی‌جان ناپلئون|ایرج پزشک‌زاد|sp|hx|1|1|3|1|طنزی پرماجرا دربارهٔ توهم توطئه
+کلیدر|محمود دولت‌آبادی|spa|et|2|2|3|1|حماسه‌ای بلند از زندگی، عشق و ایستادگی
+جای خالی سلوچ|محمود دولت‌آبادی|s|et|2|3|2|1|ایستادگی زنی در فقر و تنهایی
+من او|رضا امیرخانی|as|eh|2|2|3|1|عشقی دیرپا در بستر تهران قدیم
+روی ماه خداوند را ببوس|مصطفی مستور|ra|ht|1|2|1|1|پرسش از معنا و ایمان در روایتی کوتاه
+ملکوت|بهرام صادقی|rj|xt|3|3|1|1|داستانی وهم‌آلود دربارهٔ مرگ و معنا
+قتل در قطار سریع‌السیر شرق|آگاتا کریستی|j|x|1|1|2|0|معمایی دقیق با پایانی غافلگیرکننده
+و آنگاه هیچ‌کس نماند|آگاتا کریستی|j|x|1|2|2|0|دلهره‌ای فشرده در جزیره‌ای دورافتاده
+ربکا|دافنه دوموریه|jar|xe|2|2|3|0|راز و دلهره در سایهٔ زنی غایب
+جنایت و مکافات|داستایفسکی|jr|tx|3|3|3|0|درون ذهن قاتل و راه دشوار رستگاری
+شب‌های روشن|داستایفسکی|ar|et|2|2|1|0|تنهایی و دل‌بستگی در چند شب
+بیگانه|آلبر کامو|rj|t|2|2|1|0|پرسش از معنا با نثری سرد و دقیق
+مسخ|فرانتس کافکا|rs|t|2|3|1|0|بیگانگی انسان در خانوادهٔ خودش
+وقتی نیچه گریست|اروین یالوم|r|th|2|1|3|0|گفت‌وگویی خیالی در آغاز روان‌درمانی
+غرور و تعصب|جین آستین|as|he|2|1|3|0|عشقی که با شناخت و طنز پخته می‌شود
+جین ایر|شارلوت برونته|a|he|2|2|3|0|عشق همراه با عزت نفس و استقلال
+بابا لنگ‌دراز|جین وبستر|as|he|1|1|2|0|نامه‌هایی شاد از رشد و استقلال
+مردی به نام اوه|فردریک بکمن|sa|he|1|2|2|0|سوگ و دوستی با چاشنی طنز
+شازده کوچولو|آنتوان دو سنت‌اگزوپری|r|het|1|1|1|0|دوستی و دل‌بستگی به زبانی ساده و ژرف
+پیرمرد و دریا|ارنست همینگوی|r|ht|1|2|1|0|پایداری انسان حتی هنگام شکست
+کیمیاگر|پائولو کوئلیو|r|h|1|1|1|0|سفری تمثیلی در پی آرزو
+کشتن مرغ مقلد|هارپر لی|sj|ht|2|2|3|0|عدالت و شرافت از چشم یک کودک
+موش‌ها و آدم‌ها|جان استاین‌بک|s|et|1|3|1|0|دوستی و رؤیا در روزگار سخت
+خوشه‌های خشم|جان استاین‌بک|sp|te|2|3|3|0|کوچ یک خانواده و همبستگی در رنج
+۱۹۸۴|جورج اورول|p|xt|2|3|2|0|هشداری دربارهٔ نظارت و دستکاری حقیقت
+قلعهٔ حیوانات|جورج اورول|p|t|1|2|1|0|تمثیلی کوتاه از فساد قدرت
+کوری|ژوزه ساراماگو|sp|xt|3|3|2|0|آزمون اخلاق در فروپاشی جامعه
+بادبادک‌باز|خالد حسینی|sp|eh|1|3|2|0|دوستی، گناه و امکان جبران`.split('\n').map(x=>x.split('|'));
+const f=document.getElementById('f'),r=document.getElementById('r');
+f.innerHTML=Q.map(([k,t,o])=>`<fieldset><legend>${t}</legend><div class="o">${o.map(([v,l])=>`<label><input type="radio" name="${k}" value="${v}" required><span>${l}</span></label>`).join('')}</div></fieldset>`).join('')+'<button>سه کتاب پیشنهاد بده</button>';
+const near=(a,b,full)=>a==b?full:Math.abs(a-b)==1?full/2:0;
+f.onsubmit=e=>{e.preventDefault();
+const a=Object.fromEntries(new FormData(f)),seen=new Set();
+const top=B.filter(b=>(a.i===''||b[7]===a.i)&&+b[5]<=+a.d)
+.map(b=>{const g=b[2].includes(a.g),n=b[3].includes(a.n);return{b,g,n,s:(g?35:0)+(n?30:0)+near(b[4],a.l,20)+near(b[6],a.z,15)+Math.random()}})
+.sort((x,y)=>y.s-x.s).filter(x=>!seen.has(x.b[1])&&seen.add(x.b[1])).slice(0,3);
+r.innerHTML=top.map(({b,g,n})=>`<article><h3>${b[0]}</h3><p class="m">${b[1]}</p><p>${b[8]}.</p>${g&&n?'':'<p class="m">نزدیک‌ترین گزینه است و با همهٔ انتخاب‌هایتان کاملاً جور نیست.</p>'}</article>`).join('');
+r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+</script>
+</body>
+</html>
