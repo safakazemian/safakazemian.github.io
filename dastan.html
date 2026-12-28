@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>راهنمای انتخاب داستان | نسخه دوم</title>
-<meta name="description" content="راهنمای انتخاب داستان و رمان بر اساس علاقه، حال‌وهوا و سطح مطالعه؛ همراه با ثبت کتاب‌های خوانده‌شده و یادداشت شخصی.">
+<title>چه داستانی بخوانم؟</title>
 <meta name="claude:search" content="راهنمای انتخاب رمان و داستان برای دانشجویان. با چند پرسش دربارهٔ فضا، حال، نثر، تلخی، حجم و زبان اصلی، سه کتاب ایرانی یا ترجمه پیشنهاد می‌دهد. شبیه برگه‌دان کتابخانه.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500&family=Noto+Naskh+Arabic:wght@700&display=swap">
 <style>
@@ -34,24 +33,21 @@ article a{color:var(--acc)}
 summary{cursor:pointer;font-weight:500;color:var(--acc);padding:.6rem 0;border-block:1px solid var(--line);margin-top:.8rem}
 li{margin-bottom:.6rem}
 progress{width:100%;accent-color:var(--acc)}
-#sr article{border-top-width:2px}
-#sr button.sm,#r button.sm{margin-top:.3rem}
-#f details{border-bottom:1px solid var(--line);padding:.5rem 0}
-#f details summary{margin:0}
-.hint{font-size:.85rem;color:var(--mute)}
-.status{display:inline-block;border:1px solid var(--line);border-radius:2rem;padding:0 .6rem;font-size:.8rem;color:var(--mute)}
-textarea.note{width:100%;min-height:4.5rem;padding:.5rem;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:.4rem}
 #mine h3{margin-top:1rem}
+main p,main li{text-align:justify;text-align-last:start}
+h1,main>p:has(button),main>p:has(a:only-child){text-align:center;text-align-last:center}
 </style>
 </head>
 <body>
 <main>
 <p><a href="./" style="color:var(--acc)">بازگشت به سایت</a></p>
 <h1>چه داستانی بخوانم؟</h1>
-<p class="m">با چند انتخاب ساده، کتاب‌هایی متناسب با علاقه و حال‌وهوای خود پیدا کنید. پیشنهادها راهنما هستند، نه حکم قطعی درباره سلیقه شما.</p>
-<p class="m">بانک فعلی: <strong id="n"></strong> اثر</p>
+<p>یکی از چالش‌های شیرینِ کتاب‌خوان شدن، انتخاب اولین کتاب است. کتابی که به دستمان می‌رسد، اگر با حال‌وهوای ما جور باشد، دری تازه به رویمان باز می‌کند و دلمان می‌خواهد باز هم بخوانیم. اگر هم جور نباشد، شاید مدتی از کتاب دل‌زده شویم. پس بد نیست کمی با حوصله انتخاب کنیم.</p>
+<p>لازم نیست از سخت‌ترین یا معروف‌ترین کتاب شروع کنیم. همان کتابی که کنجکاومان می‌کند کافی است. اگر داستانی با ما حرف نزد، می‌توانیم آن را کنار بگذاریم؛ شاید هنوز وقتش نرسیده. بیایید با هم کتابِ خودمان را پیدا کنیم.</p>
+
+<p class="m">به پرسش‌ها پاسخ دهید تا از میان <span id="n"></span> کتاب پیشنهاد بگیرید.</p>
 <details id="mine" open><summary>فهرست پیشنهادی من</summary>
-<p>یک مسیر پیشنهادی برای شروع؛ هر کتابی را که خواندید علامت بزنید. وضعیت مطالعه در همین مرورگر ذخیره می‌شود.</p>
+<p>برای آغاز، این ۱۸ کتاب را در سه مرحله پیشنهاد می‌دهم. هر کتابی را که خواندید علامت بزنید.</p>
 <p><strong id="pt" aria-live="polite"></strong></p><progress id="pg" max="18" value="0"></progress>
 <h3>مرحلهٔ اول: آغاز</h3>
 <ol>
@@ -83,10 +79,9 @@ textarea.note{width:100%;min-height:4.5rem;padding:.5rem;font:inherit;background
 </details>
 <form id="f"></form>
 <section id="r" aria-live="polite"></section>
-<p style="margin-top:2rem"><label>جست‌وجو در بانک کتاب (عنوان، نویسنده یا توضیح)<input type="search" id="s" placeholder="مثلاً تنهایی، کامو یا سووشون" autocomplete="off"></label></p>
-<div id="sr" aria-live="polite"></div>
-<p class="m" id="storage-note">کتاب‌های خوانده‌شده فقط در همین مرورگر ذخیره می‌شوند؛ با پاک‌کردن داده‌های مرورگر ممکن است از بین بروند.</p>
-<button type="button" class="sm" id="export">دریافت پشتیبان فهرست مطالعه</button> <label class="sm" style="display:inline-block;cursor:pointer">بازیابی پشتیبان<input type="file" id="import" accept="application/json,.json" hidden></label> <button type="button" class="sm" id="clr">پاک کردن فهرست خوانده‌ها</button>
+<p style="margin-top:2rem"><label>جست‌وجو در فهرست (نام کتاب یا نویسنده)<input type="search" id="s"></label></p>
+<div id="sr"></div>
+<button type="button" class="sm" id="clr">پاک کردن فهرست خوانده‌ها</button>
 <article><h3>پس از خواندن</h3>
 <p>در ذهن خود به این سه پرسش پاسخ دهید:</p>
 <ol>
@@ -262,62 +257,50 @@ const B=`قصه‌های مجید|هوشنگ مرادی کرمانی|s|he|1|1|3|
 سرخ و سیاه|استاندال|ap|tx|2|3|3|0|جاه‌طلبی، عشق و طبقه
 آرزوهای بزرگ|چارلز دیکنز|as|he|2|2|3|0|بلوغ، طبقه و بخشش`.split('\n').map(x=>x.split('|'));
 const M={'کولی کنار آتش':'R','زنان بدون مردان':'MR','واهمه‌های بی‌نام‌ونشان':'RS','رود راوی':'MF','محاکمه':'US','مرشد و مارگاریتا':'M','کافکا در کرانه':'MU','زندگی پی':'RS','مردگان':'RS','ملت عشق':'O','همهٔ نام‌ها':'S','بینایی':'S','باغ آلبالو':'RS','نامه‌ای از یک زن ناشناس':'O','روزگار سپری‌شدهٔ مردم سالخورده':'RF','کریستین و کید':'F','دن کیشوت':'-','سرخ و سیاه':'RO','آرزوهای بزرگ':'RO','دنیای قشنگ نو':'-','داستان زندگی تو':'-','کتابخانهٔ نیمه‌شب':'-','اهل غرق':'M','صد سال تنهایی':'M','پدرو پارامو':'M','خانهٔ ارواح':'M','مثل آب برای شکلات':'M','طوبا و معنای شب':'MR','درخت انجیر معابد':'MR','عزاداران بیل':'MS','ترس و لرز':'MS','بوف کور':'SU','ملکوت':'SU','شازده احتجاب':'SF','پیکر فرهاد':'SF','سمفونی مردگان':'FM','سنگ صبور':'FR','آینه‌های دردار':'FR','سلوک':'FR','سووشون':'RS','کوری':'RS','پیرمرد و دریا':'RS','موش‌ها و آدم‌ها':'RS','سال بلوا':'RS','شازده کوچولو':'S','قلعهٔ حیوانات':'S','کیمیاگر':'S','نون والقلم':'S','سرگذشت کندوها':'S','مسخ':'US','سه قطره خون':'US','یوزپلنگانی که با من دویده‌اند':'US','بار دیگر شهری که دوست می‌داشتم':'O','یک عاشقانهٔ آرام':'O','شب‌های روشن':'O','کنت مونت کریستو':'O','بینوایان':'OR','جین ایر':'OR','آتش بدون دود':'OR','هابیت':'-','ربکا':'-','۱۹۸۴':'-','فارنهایت ۴۵۱':'-'};
-const sc=b=>M[b[0]]||'';
+const sc=b=>M[b[0]]||'R';
 // قالب: C مجموعه داستان، T داستان کوتاه، P نمایشنامه، در غیر این صورت رمان یا داستان بلند
 const form={C:'قصه‌های مجید|یکی بود و یکی نبود|سه قطره خون|سگ ولگرد|عزاداران بیل|ترس و لرز|یوزپلنگانی که با من دویده‌اند|قصه‌های کوتاه برای بچه‌های ریش‌دار|واهمه‌های بی‌نام‌ونشان|بازآفرینی واقعیت|پنج داستان|آذر، ماه آخر پاییز|دو دنیا|من هم چه‌گوارا هستم|زندگی عزیز|داستان زندگی تو',T:'داش آکل|مردگان|مردی که درخت می‌کاشت',P:'باغ آلبالو'};
 const fm=b=>Object.keys(form).find(k=>form[k].split('|').includes(b[0]))||'N';
 const TH={love:/عشق|دل‌بستگی/,fam:/خانواده|مادر|نسل|ازدواج|خانه /,pow:/قدرت|عدالت|سیاست|فساد|انقلاب|مقاومت|مبارزه/,soc:/تاریخ|جامعه|اجتماع|فقر|جنگ|طبقه/,wom:/(زن(ان|ی)?|دختر(ان|ی)?)(?![\u0600-\u06FF\u200c])/,mean:/معنا|مرگ|ایمان|هستی|پوچی|اخلاق/,id:/تنهایی|هویت|بیگانگی|مهاجرت|روان/,mem:/حافظه|خاطر|کودکی|زمان/};
 const $=id=>document.getElementById(id),f=$('f'),r=$('r');
 const opt=B.map((b,i)=>[b[0],i]).sort((x,y)=>x[0].localeCompare(y[0],'fa')).map(([t,i])=>`<option value="${i}">${t}</option>`).join('');
-const field=([k,t,o,m])=>`<fieldset><legend>${t}</legend><div class="o">${o.map(([v,l])=>`<label><input type="${m?'checkbox':'radio'}" name="${k}" value="${v}" ${!m&&(v===''||(k==='d'&&v==='2'))?'checked':''}><span>${l}</span></label>`).join('')}</div></fieldset>`;
-f.innerHTML=Q.slice(0,4).map(field).join('')+`<details><summary>تنظیم دقیق‌تر (اختیاری)</summary><p class="hint">اگر تازه کتاب‌خوانی را شروع کرده‌اید، همین پرسش‌های اولیه کافی است.</p>${Q.slice(4).map(field).join('')}</details>`+`<p><label>کتابی که قبلاً دوست داشته‌اید (اختیاری)<select name="like"><option value="">انتخاب نشده</option>${opt}</select></label></p><button>پیشنهاد کتاب</button>`;
+f.innerHTML=Q.map(([k,t,o,m])=>`<fieldset><legend>${t}</legend><div class="o">${o.map(([v,l])=>`<label><input type="${m?'checkbox':'radio'}" name="${k}" value="${v}" ${!m&&(v===''||(k==='d'&&v==='2'))?'checked':''}><span>${l}</span></label>`).join('')}</div></fieldset>`).join('')+`<p><label>کتابی که دوست داشته‌اید (اختیاری)<select name="like"><option value="">انتخاب نشده</option>${opt}</select></label></p><button>پیشنهاد بده</button>`;
 let read=new Set();try{read=new Set(JSON.parse(localStorage.getItem('read')||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem('read',JSON.stringify([...read]))}catch(e){}};
 const near=(x,y)=>Math.max(0,1-Math.abs(x-y)/2);
 const jac=(x,y)=>[...x].filter(c=>y.includes(c)).length/new Set(x+y).size;
 let ranked=[],page=0;
 function rank(){
-const d=new FormData(f),g=d.getAll('g'),n=d.getAll('n'),l=d.get('l'),m=d.get('m'),q=d.get('q'),th=d.getAll('th'),z=d.get('z'),i=d.get('i'),w=d.get('w'),lk=d.get('like'),L=lk===''?null:B[Number(lk)];
+const d=new FormData(f),g=d.getAll('g'),n=d.getAll('n'),l=d.get('l'),m=d.get('m'),q=d.get('q'),th=d.getAll('th'),z=d.get('z'),i=d.get('i'),w=d.get('w'),lk=d.get('like'),L=lk===''?null:B[lk];
 return B.filter(b=>b!==L&&!read.has(b[0])&&(i===''||b[7]===i)&&+b[5]<=+d.get('d')).map(b=>{
 let got=0,max=0;const why=[];
-const add=(k,base,v,label)=>{const weight=base*(w===k?2:1);max+=weight;got+=weight*v;if(v>=.5)why.push(label)};
-if(g.length)add('g',25,Math.min(1,g.filter(c=>b[2].includes(c)).length/Math.min(2,g.length)),'فضای داستان');
-if(q)add('q',25,fm(b)===q?1:0,'قالب اثر');
-if(th.length)add('th',25,Math.min(1,th.filter(t=>TH[t].test(b[8])).length/Math.min(2,th.length)),'موضوع');
-if(m)add('m',20,sc(b).includes(m)?1:0,'سبک ادبی');
-if(n.length)add('n',25,Math.min(1,n.filter(c=>b[3].includes(c)).length/Math.min(2,n.length)),'حال‌وهوا و نیاز');
-if(l)add('l',15,near(b[4],l),'سطح نثر');
-if(z)add('z',10,near(b[6],z),'حجم اثر');
-let score=max?got/max:null;
-if(L){const sim=.4*jac(b[2],L[2])+.3*jac(b[3],L[3])+.1*near(b[4],L[4])+.1*near(b[5],L[5])+.05*near(b[6],L[6])+(b[1]===L[1]?.05:0);score=score===null?sim:.7*score+.3*sim;if(sim>=.6)why.push('شباهت به «'+L[0]+'»')}
-return{b,score,why,unknownStyle:!!m&&!sc(b),key:score===null?0:score};
-}).sort((x,y)=>y.key-x.key||x.b[0].localeCompare(y.b[0],'fa'));
-}
-// سه پیشنهاد در هر نوبت؛ تا حد امکان با نویسندگان و فضاهای متفاوت
-function pages(list){const out=[],pool=[...list];while(pool.length){const top=[];while(top.length<3){let best=null,bs=-Infinity;for(const c of pool){if(top.some(t=>t.b[1]===c.b[1]))continue;const diversity=.06*top.filter(t=>t.b[2][0]===c.b[2][0]).length;const v=c.key-diversity;if(v>bs){bs=v;best=c}}if(!best)break;top.push(best);pool.splice(pool.indexOf(best),1)}if(!top.length){top.push(pool.shift())}out.push(top)}return out}
+const add=(k,base,v,label)=>{const p=base*(w===k?2:1);max+=p;got+=p*v;if(v>=.5)why.push(label)};
+if(g.length)add('g',35,Math.min(1,g.filter(c=>b[2].includes(c)).length/Math.min(2,g.length)),'فضا');
+if(q)add('q',35,fm(b)===q?1:0,'قالب');
+if(th.length)add('th',30,Math.min(1,th.filter(t=>TH[t].test(b[8])).length/Math.min(2,th.length)),'موضوع');
+if(m)add('m',35,sc(b).includes(m)?1:0,'سبک');
+if(n.length)add('n',30,Math.min(1,n.filter(c=>b[3].includes(c)).length/Math.min(2,n.length)),'نیاز');
+if(l)add('l',20,near(b[4],l),'نثر');
+if(z)add('z',15,near(b[6],z),'حجم');
+let s=max?got/max:null;
+if(L){const sim=.4*jac(b[2],L[2])+.3*jac(b[3],L[3])+.1*near(b[4],L[4])+.1*near(b[5],L[5])+.05*near(b[6],L[6])+(b[1]===L[1]?.05:0);s=s===null?sim:.65*s+.35*sim;if(sim>=.6)why.push('شباهت به «'+L[0]+'»')}
+return{b,s,why,miss:m&&!sc(b).includes(m),k:(m&&sc(b).includes(m)?1:0)+(q&&fm(b)===q?1:0)+(s||0)+Math.random()*.03}}).sort((x,y)=>y.k-x.k)}
+// هر دسته سه کتاب: بدون نویسندهٔ تکراری و با تنوع فضا
+function pages(list){const out=[],pool=[...list];while(pool.length){const top=[];while(top.length<3){let best=null,bs=-9;for(const c of pool){if(top.some(t=>t.b[1]===c.b[1]))continue;const v=c.k-.08*top.filter(t=>t.b[2][0]===c.b[2][0]).length;if(v>bs){bs=v;best=c}}if(!best)break;top.push(best);pool.splice(pool.indexOf(best),1)}out.push(top)}return out}
 const fa=n=>n.toLocaleString('fa-IR');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const typeName=b=>({C:'مجموعه داستان',T:'داستان کوتاه',P:'نمایشنامه',N:'رمان یا داستان بلند'})[fm(b)];
-const originName=b=>b[7]==='1'?'ایرانی':'ترجمه';
-const card=({b,score,why,unknownStyle})=>`<article><h3>${esc(b[0])}</h3><p class="m">${esc(b[1])} · ${typeName(b)} · ${originName(b)}${score==null?'':' · انطباق با انتخاب‌ها: '+fa(Math.round(score*100))+'٪'}</p><p>${esc(b[8])}.</p>${unknownStyle?'<p class="hint">سبک ادبی این اثر هنوز در بانک اطلاعاتی با اطمینان ثبت نشده است؛ بنابراین در امتیاز سبک لحاظ نشده.</p>':''}${why&&why.length?`<p class="m">چرا پیشنهاد شده؟ ${why.map(esc).join('، ')}</p>`:''}<p class="m"><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(b[0]+' '+b[1]+' کتاب فارسی')}">جست‌وجوی مشخصات و نسخه فارسی</a> <button type="button" class="sm" data-t="${esc(b[0])}">${read.has(b[0])?'خوانده‌ام ✓':'ثبت به‌عنوان خوانده‌شده'}</button></p><details><summary>یادداشت من درباره این کتاب</summary><textarea class="note" data-note="${esc(b[0])}" placeholder="برداشت یا پرسشی که پس از خواندن دارید..."></textarea><button type="button" class="sm" data-save-note="${esc(b[0])}">ذخیره یادداشت</button><span class="hint" data-note-status="${esc(b[0])}"></span></details></article>`;
-function show(){r.innerHTML=ranked.length?ranked[page].map(card).join('')+(ranked.length>1?'<button type="button" id="more">پیشنهادهای بعدی</button>':''):'<p>با این ترکیب انتخاب‌ها کتابی پیدا نشد. می‌توانید تلخی کمتر، زبان آزادتر یا موضوعات بیشتری انتخاب کنید.</p>';restoreNotes(r)}
+const card=({b,s,why,miss})=>`<article><h3>${b[0]}</h3><p class="m">${b[1]}${s==null?'':' | هماهنگی '+fa(Math.round(s*100))+'٪'}</p><p>${b[8]}.</p>${miss?'<p class="m">کتاب دیگری در سبک انتخابی با شرایط شما نمانده؛ این نزدیک‌ترین گزینه است.</p>':''}${why&&why.length?`<p class="m">دلیل پیشنهاد: ${why.join('، ')}</p>`:''}<p class="m"><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('site:ketabrah.com '+b[0]+' '+b[1])}">جست‌وجو در کتابراه</a> <button type="button" class="sm" data-t="${b[0]}">خوانده‌ام</button></p></article>`;
+function show(){r.innerHTML=ranked.length?ranked[page].map(card).join('')+(ranked.length>1?'<button type="button" id="more">سه کتاب دیگر</button>':''):'<p>کتابی پیدا نشد. تلخی یا زبان اصلی را تغییر دهید، یا فهرست خوانده‌ها را پاک کنید.</p>'}
 const go=()=>{ranked=pages(rank());page=0;show()};
-f.onsubmit=e=>{e.preventDefault();go();r.scrollIntoView({behavior:'smooth',block:'start'})};
-r.onclick=e=>{if(e.target.id==='more'){page=(page+1)%ranked.length;show();r.scrollIntoView({behavior:'smooth',block:'start'})}else if(e.target.dataset.t){read.add(e.target.dataset.t);save();progress();go()}else if(e.target.dataset.saveNote){const title=e.target.dataset.saveNote,ta=r.querySelector(`[data-note="${CSS.escape(title)}"]`);notes[title]=ta?ta.value:'';saveNotes();const status=r.querySelector(`[data-note-status="${CSS.escape(title)}"]`);if(status)status.textContent=' یادداشت ذخیره شد.'}};
+f.onsubmit=e=>{e.preventDefault();go();r.scrollIntoView()};
+r.onclick=e=>{if(e.target.id==='more'){page=(page+1)%ranked.length;show();r.scrollIntoView()}else if(e.target.dataset.t){read.add(e.target.dataset.t);save();go()}};
 $('n').textContent=fa(B.length);
-function norm(t){return t.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[إأآ]/g,'ا').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[\u200c\s]+/g,' ').trim()}
-$('s').oninput=e=>{const q=norm(e.target.value);if(q.length<2){$('sr').innerHTML='';return}const found=B.filter(b=>norm(b.join(' ')).includes(q)).slice(0,20);$('sr').innerHTML=found.length?found.map(b=>`<article><h3>${esc(b[0])}</h3><p class="m">${esc(b[1])} · ${typeName(b)} · ${originName(b)}</p><p>${esc(b[8])}.</p><button type="button" class="sm" data-t="${esc(b[0])}">${read.has(b[0])?'خوانده‌ام ✓':'ثبت به‌عنوان خوانده‌شده'}</button></article>`).join(''):'<p class="m">نتیجه‌ای پیدا نشد.</p>'};
-$('sr').onclick=e=>{const t=e.target.dataset.t;if(!t)return;read.add(t);save();progress();e.target.textContent='خوانده‌ام ✓';if(ranked.length)go()};
-let notes={};try{notes=JSON.parse(localStorage.getItem('readingNotesV2')||'{}')}catch(e){}
-const saveNotes=()=>{try{localStorage.setItem('readingNotesV2',JSON.stringify(notes))}catch(e){alert('ذخیره یادداشت در این مرورگر ممکن نشد.')}};
-function restoreNotes(root){root.querySelectorAll('[data-note]').forEach(t=>{t.value=notes[t.dataset.note]||''})}
-function progress(){const bs=[...$('mine').querySelectorAll('[data-b]')];let c=0;bs.forEach(x=>{const on=read.has(x.dataset.b);if(on)c++;x.textContent=on?'✓ خوانده شد':'خواندم';x.setAttribute('aria-pressed',String(on))});$('pg').value=c;$('pt').textContent='پیشرفت مسیر آغاز: '+fa(c)+' از '+fa(bs.length)+' کتاب';}
+$('s').oninput=e=>{const q=norm(e.target.value);$('sr').innerHTML=q.length<2?'':B.filter(b=>norm(b[0]+' '+b[1]).includes(q)).slice(0,12).map(b=>`<p>${b[0]} <span class="m">${b[1]}</span></p>`).join('')};
+function norm(t){return t.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\s]+/g,' ').trim()}
+function progress(){const bs=[...$('mine').querySelectorAll('[data-b]')];let c=0;bs.forEach(x=>{const on=read.has(x.dataset.b);if(on)c++;x.textContent=on?'✓ خوانده شد':'خواندم';x.setAttribute('aria-pressed',on)});$('pg').value=c;$('pt').textContent='پیشرفت شما: '+fa(c)+' از '+fa(bs.length)}
 $('mine').onclick=e=>{const t=e.target.dataset.b;if(!t)return;read.has(t)?read.delete(t):read.add(t);save();progress();if(ranked.length)go()};
 r.addEventListener('click',progress);
-$('export').onclick=()=>{const data={version:2,read:[...read],notes};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='reading-list-backup.json';a.click();URL.revokeObjectURL(url)};
-$('import').onchange=e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data||data.version!==2||!Array.isArray(data.read)||typeof data.notes!=='object')throw new Error('invalid');read=new Set(data.read.filter(x=>typeof x==='string'));notes=data.notes||{};save();saveNotes();progress();if(ranked.length)go();alert('پشتیبان با موفقیت بازیابی شد.')}catch(err){alert('این فایل پشتیبان معتبر نیست.')}e.target.value=''};reader.readAsText(file)};
-$('clr').onclick=()=>{if(!confirm('فهرست کتاب‌های خوانده‌شده پاک شود؟ یادداشت‌ها پاک نمی‌شوند.'))return;read.clear();save();progress();if(ranked.length||r.innerHTML)go()};
 progress();
+$('clr').onclick=()=>{read.clear();save();progress();if(ranked.length||r.innerHTML)go()};
 </script>
 </body>
 </html>
