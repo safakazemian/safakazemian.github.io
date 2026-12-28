@@ -122,13 +122,7 @@ nav a.on{opacity:1;border-color:var(--ngold)}
 <a class="btn" href="https://ctpl.um.ac.ir/index.php/fa/" target="_blank" rel="noopener"><span lang="fa">ورود به وب‌سایت مرکز</span><span lang="en">Visit the Center’s website</span><span lang="ar">زيارة موقع المركز</span></a></div>
 <div class="ring"><b>فارسی</b></div></div></section>
 
-<section id="learn"><div class="w rv"><div class="eb">LEARN PERSIAN</div>
-<h2><span lang="fa">سه واژه، سه دروازه</span><span lang="en">Three words, three doors</span><span lang="ar">ثلاث كلمات، ثلاثة أبواب</span></h2>
-<p style="color:var(--mut);margin:0"><span lang="fa">روی هر کارت بروید یا آن را لمس کنید.</span><span lang="en">Hover or tap a card.</span><span lang="ar">مرّر المؤشر فوق البطاقة أو المسها.</span></p>
-<div class="wd">
-<button class="c"><div class="ci"><div class="fc"><b>درود</b><small>dorud</small></div><div class="bc"><span lang="fa">سلام و خوشامدگویی؛ رنگ‌وبوی ادبی و رسمی‌تر.</span><span lang="en">A greeting; more literary and formal than “salām”.</span><span lang="ar">تحية؛ أكثر أدبية ورسمية من «سلام».</span></div></div></button>
-<button class="c"><div class="ci"><div class="fc"><b>سپاس</b><small>sepās</small></div><div class="bc"><span lang="fa">قدردانی و تشکر؛ «از راهنمایی شما سپاسگزارم.»</span><span lang="en">Gratitude: “I am thankful for your guidance.”</span><span lang="ar">الامتنان: «أشكركم على إرشادكم».</span></div></div></button>
-<button class="c"><div class="ci"><div class="fc"><b>تعارف</b><small>ta’ārof</small></div><div class="bc"><span lang="fa">ادب تعاملی؛ معنای آن به موقعیت و رابطه گویندگان وابسته است.</span><span lang="en">Ritual politeness whose meaning depends on the speakers and the situation.</span><span lang="ar">أدب تعاملي طقسي يتوقف معناه على المتحدثين والموقف.</span></div></div></button></div></div></section>
+
 
 <section id="stories" style="padding-top:0"><div class="w rv"><div class="eb">READING GUIDE</div>
 <h2><span lang="fa">چه داستانی بخوانم؟</span><span lang="en">Which story should I read?</span><span lang="ar">أي رواية أقرأ؟</span></h2>
@@ -157,10 +151,10 @@ var a=t.split('\n').map(function(x){return x.trim()}).filter(Boolean);if(!a.leng
 var who=a.length>1?a.pop():'';document.getElementById('qt').textContent=a.join('\n');document.getElementById('qa').textContent=who}).catch(function(){});
 </script>
 <script>
-(function(){var pages=['about','research','center','learn','sokhan','contact'];
-function go(){var h=location.hash.slice(1);if(h=='stories')h='learn';if(pages.indexOf(h)<0)h='top';
+(function(){var pages=['about','research','center','stories','sokhan','contact'];
+function go(){var h=location.hash.slice(1);if(pages.indexOf(h)<0)h='top';
 document.querySelector('.hero').classList.toggle('pg-off',h!='top');
-document.querySelectorAll('section').forEach(function(x){var id=x.id=='stories'?'learn':x.id;x.classList.toggle('pg-off',id!=h);if(id==h)x.querySelectorAll('.rv').forEach(function(r){r.classList.add('in')})});
+document.querySelectorAll('section').forEach(function(x){var id=x.id;x.classList.toggle('pg-off',id!=h);if(id==h)x.querySelectorAll('.rv').forEach(function(r){r.classList.add('in')})});
 document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.hash=='#'+h)});
 window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},0)}
 window.addEventListener('hashchange',go);window.addEventListener('load',go);go()})();

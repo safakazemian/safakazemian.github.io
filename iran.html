@@ -41,10 +41,35 @@ const W={a:['هوایی','air','جوًّا'],r:['ریلی','rail','بالقطا�
 const val=(x,j,n)=>j===4?[...x[4]].map(c=>W[c][n]).join(n===1?', ':'، '):x[j].split('~')[n];
 const name=x=>x[0].split('~')[k];
 const block=(x,n)=>`<div class="${n?'tr':''}" lang="${['fa','en','ar'][n]}" dir="${n===1?'ltr':'rtl'}"><h2>${x[0].split('~')[n]}</h2>${F.map(f=>`<p><b>${f[n]}:</b> ${n?val(x,f[3],n):words(val(x,f[3],0))}</p>`).join('')}</div>`;
-const view=x=>block(x,0)+block(x,2)+block(x,1);
+const G=`35.7,51.4,Alborz,Golestan Palace
+36.3,59.6,Hezar Masjed Mountains,Imam Reza shrine
+32.65,51.67,Zayanderud,Naqsh-e Jahan Square
+29.6,52.5,Eram Garden,Persepolis
+38.08,46.3,Sahand,Blue Mosque;Tabriz
+31.9,54.37,Shir Kuh,Jameh Mosque of Yazd
+30.28,57.08,Lut Desert,Ganjali Khan Complex
+33.98,51.44,Maranjab Desert,Fin Garden
+34.8,48.5,Alvand,Avicenna Mausoleum
+34.3,47.07,Niloufar Lake,Behistun Inscription
+37.28,49.58,Hyrcanian forests,Rasht Municipality Palace
+31.3,48.67,Karun,White Bridge (Ahvaz)
+27.18,56.27,Hormuz Island,Hindu Temple;Bandar Abbas
+36.84,54.43,Naharkhoran,Great Wall of Gorgan
+38.25,48.3,Sabalan,Sheikh Safi al-Din Khānegāh and Shrine Ensemble
+35.31,47.0,Abidar,Asef Vaziri Mansion
+36.27,50.0,Ovan Lake,Alamut Castle
+36.68,48.5,Katale Khor cave,Dome of Soltaniyeh
+28.97,50.84,Persian Gulf,Bushehr
+33.49,48.36,Bisheh Waterfall,Falak-ol-Aflak`.split('\n').map(l=>l.split(',').map(v=>v.replace(';',', ')));
+const xy=(lat,lon)=>[(lon-44)*10,(40-lat)*11.5];
+const IR='44.8,39.7 46.5,38.9 48,39.6 49,37.7 50.2,37.4 51.5,36.7 53.9,36.9 55.4,38.1 57.3,38.2 60.3,36.6 61.1,35.7 60.5,34 60.9,31.5 61.7,31.4 60.9,29.9 62.8,28.3 63.3,26.6 61.6,25.2 57.3,25.8 56.4,27.2 54.7,26.5 51.4,28 50,30.2 48.5,29.9 47.7,31 47.4,32.4 45.5,34 46.1,35 45.4,36 44.3,37.9'.split(' ').map(p=>{const [o,a]=p.split(',');return xy(a,o).join(',')}).join(' ');
+const map=g=>{const [x,y]=xy(g[0],g[1]);return `<svg viewBox="-5 0 205 180" role="img" aria-label="${['جایگاه در ایران','Location in Iran','الموقع في إيران'][k]}" style="display:block;width:min(100%,18rem);margin:auto"><polygon points="${IR}" fill="none" stroke="currentColor"/><circle cx="${x}" cy="${y}" r="5" fill="var(--acc)"/></svg>`};
+const pics=g=>[g[2],g[3]].map(t=>`<figure data-t="${t}" style="margin:1rem 0" hidden><img alt="${t}" style="width:100%;border-radius:.4rem"><figcaption dir="ltr"><a target="_blank" rel="noopener">${t} (Wikipedia)</a></figcaption></figure>`).join('');
+const load=()=>document.querySelectorAll('figure[data-t]').forEach(f=>fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(f.dataset.t.replace(/ /g,'_'))).then(r=>r.json()).then(j=>{if(!j.thumbnail)return;f.querySelector('img').src=j.thumbnail.source;f.querySelector('a').href=j.content_urls.desktop.page;f.hidden=false}).catch(()=>{}));
+const view=x=>map(G[D.indexOf(x)])+pics(G[D.indexOf(x)])+block(x,0)+block(x,2)+block(x,1);
 const d=new Date(),today=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)%D.length;
 let i=today;
 $('pick').innerHTML=D.map((x,n)=>`<option value="${n}">${name(x)}</option>`).join('');
-const show=n=>{i=(n+D.length)%D.length;$('pick').value=i;$('c').innerHTML=view(D[i])};
+const show=n=>{i=(n+D.length)%D.length;$('pick').value=i;$('c').innerHTML=view(D[i]);if(typeof load==='function')load()};
 $('pick').onchange=e=>show(+e.target.value);$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);show(today);
 </script></body></html>

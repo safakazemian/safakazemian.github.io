@@ -7,7 +7,8 @@ a{color:var(--acc)}button,select{font:inherit;background:var(--card);color:var(-
 article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);padding:1rem;margin-top:1rem}
 .w{color:inherit;text-decoration:none;border-bottom:1px dotted var(--acc)}.tr{border-top:1px solid var(--line);margin-top:1rem}h2,h3{margin:.3rem 0;color:var(--acc)}</style></head>
 <body><main><p><a href="index.html" id="back"></a></p><h1 id="h"></h1><p id="help"></p>
-<p><button id="prev"></button> <select id="pick"></select> <button id="next"></button></p><article id="c"></article></main>
+<p><button id="prev"></button> <select id="pick"></select> <button id="next"></button></p><article id="c"></article><h2 id="wh" style="margin-top:2.5rem"></h2><p><button id="wprev"></button> <select id="wpick"></select> <button id="wnext"></button></p><article id="wc"></article>
+</main>
 <script>
 const T=['فارسی بیاموزیم', 'Learn Persian', 'لنتعلّم الفارسية'];
 let L='fa';try{L=localStorage.getItem('lg')||'fa'}catch(e){}
@@ -29,4 +30,64 @@ let i=today;
 $('pick').innerHTML=D.map((x,n)=>`<option value="${n}">${name(x)}</option>`).join('');
 const show=n=>{i=(n+D.length)%D.length;$('pick').value=i;$('c').innerHTML=view(D[i])};
 $('pick').onchange=e=>show(+e.target.value);$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);show(today);
+</script><script>
+const WD=`درود|dorud|hello (literary)|تحية|درود بر شما، خوبین؟|درود بر شما، خوب هستید؟|Hello, are you well?|مرحبًا، هل أنتم بخير؟
+سلام|salām|hello|سلام|سلام، چطوری؟|سلام، حال شما چطور است؟|Hi, how are you?|مرحبًا، كيف حالك؟
+سپاس|sepās|thanks|شكر|سپاس که اومدی.|از آمدنتان سپاسگزارم.|Thanks for coming.|شكرًا على مجيئك.
+تعارف|ta’ārof|ritual politeness|المجاملة|تعارف نکن، بفرما.|تعارف نکنید، بفرمایید.|Don’t stand on ceremony.|لا تتكلّف، تفضّل.
+خانه|khāne|home|بيت|دارم می‌رم خونه.|به خانه می‌روم.|I’m going home.|أنا ذاهب إلى البيت.
+آب|āb|water|ماء|یه لیوان آب می‌دی؟|یک لیوان آب می‌دهید؟|Could I have some water?|هل تعطيني كأس ماء؟
+نان|nān|bread|خبز|نون تازه خریدم.|نان تازه خریدم.|I bought fresh bread.|اشتريت خبزًا طازجًا.
+چای|chāy|tea|شاي|چایی می‌خوری؟|چای میل دارید؟|Want some tea?|هل تشرب الشاي؟
+غذا|ghazā|food|طعام|غذا آماده‌س.|غذا آماده است.|The food is ready.|الطعام جاهز.
+دوست|dust|friend|صديق|اون دوستمه.|او دوست من است.|That’s my friend.|ذاك صديقي.
+خانواده|khānevāde|family|عائلة|خونواده‌ت خوبن؟|خانوادهٔ شما خوب هستند؟|Is your family well?|هل عائلتك بخير؟
+مادر|mādar|mother|أم|مامانم خونه‌س.|مادرم در خانه است.|My mom is home.|أمي في البيت.
+پدر|pedar|father|أب|بابام سر کاره.|پدرم سر کار است.|My dad is at work.|أبي في العمل.
+بچه|bache|child|طفل|بچه خوابیده.|کودک خوابیده است.|The child is asleep.|الطفل نائم.
+کتاب|ketāb|book|كتاب|این کتابو خوندی؟|این کتاب را خوانده‌اید؟|Have you read this book?|هل قرأت هذا الكتاب؟
+دانشگاه|dāneshgāh|university|جامعة|فردا می‌رم دانشگاه.|فردا به دانشگاه می‌روم.|I’m going to university tomorrow.|سأذهب إلى الجامعة غدًا.
+استاد|ostād|professor|أستاذ|استاد هنوز نیومده.|استاد هنوز نیامده است.|The professor isn’t here yet.|لم يأتِ الأستاذ بعد.
+درس|dars|lesson|درس|درسمو خوندم.|درسم را خوانده‌ام.|I’ve studied my lesson.|ذاكرت درسي.
+کار|kār|work|عمل|کارم زیاده.|کارم زیاد است.|I have a lot of work.|عندي عمل كثير.
+وقت|vaght|time|وقت|وقت داری؟|وقت دارید؟|Do you have time?|هل عندك وقت؟
+امروز|emruz|today|اليوم|امروز چه خبر؟|امروز چه خبر است؟|What’s up today?|ما الأخبار اليوم؟
+فردا|fardā|tomorrow|غدًا|فردا می‌بینمت.|فردا شما را می‌بینم.|See you tomorrow.|أراك غدًا.
+دیروز|diruz|yesterday|أمس|دیروز کجا بودی؟|دیروز کجا بودید؟|Where were you yesterday?|أين كنت أمس؟
+شب|shab|night|ليل|شب به خیر، من رفتم.|شب به خیر، من می‌روم.|Good night, I’m off.|تصبح على خير، أنا ذاهب.
+صبح|sobh|morning|صباح|صبح زود پا شدم.|صبح زود برخاستم.|I got up early.|استيقظت باكرًا.
+شهر|shahr|city|مدينة|این شهرو دوس دارم.|این شهر را دوست دارم.|I love this city.|أحب هذه المدينة.
+خیابان|khiyābān|street|شارع|خیابون خیلی شلوغه.|خیابان بسیار شلوغ است.|The street is crowded.|الشارع مزدحم جدًا.
+بازار|bāzār|market|سوق|بریم بازار؟|به بازار برویم؟|Shall we go to the market?|هل نذهب إلى السوق؟
+پول|pul|money|مال|پول خرد داری؟|پول خرد دارید؟|Got any change?|هل معك فكّة؟
+قیمت|gheymat|price|سعر|این قیمتش چنده؟|قیمت این چقدر است؟|How much is this?|بكم هذا؟
+راه|rāh|way|طريق|راهو بلدی؟|راه را می‌دانید؟|Do you know the way?|هل تعرف الطريق؟
+ماشین|māshin|car|سيارة|ماشین خراب شده.|خودرو خراب شده است.|The car broke down.|تعطلت السيارة.
+هوا|havā|weather|طقس|هوا چه خوبه!|چه هوای خوبی است!|What nice weather!|ما أجمل الطقس!
+باران|bārān|rain|مطر|داره بارون میاد.|باران می‌بارد.|It’s raining.|إنها تمطر.
+گل|gol|flower|زهرة|چه گلای قشنگی!|چه گل‌های زیبایی!|What lovely flowers!|ما أجمل هذه الأزهار!
+دل|del|heart|قلب|دلم برات تنگ شده.|دلتنگ شما شده‌ام.|I miss you.|اشتقت إليك.
+چشم|cheshm|eye; “sure”|عين|چشم، الان میام.|چشم، اکنون می‌آیم.|Sure, coming.|حاضر، سآتي الآن.
+دست|dast|hand|يد|دستت درد نکنه.|دست شما درد نکند.|Thank you.|سلمت يداك.
+سر|sar|head|رأس|سرم درد می‌کنه.|سرم درد می‌کند.|I have a headache.|رأسي يؤلمني.
+حال|hāl|mood, health|حال|حالت خوبه؟|حال شما خوب است؟|Are you OK?|هل أنت بخير؟
+خوب|khub|good|جيد|خیلی خوبه.|بسیار خوب است.|That’s great.|هذا جيد جدًا.
+بد|bad|bad|سيئ|بد نیستم.|بد نیستم.|Not bad.|لست سيئًا.
+بزرگ|bozorg|big|كبير|خونه‌شون بزرگه.|خانه‌شان بزرگ است.|Their house is big.|بيتهم كبير.
+کوچک|kuchak|small|صغير|یه اتاق کوچیک داریم.|اتاق کوچکی داریم.|We have a small room.|عندنا غرفة صغيرة.
+گفتن|goftan|to say|قال|چی گفتی؟|چه گفتید؟|What did you say?|ماذا قلت؟
+رفتن|raftan|to go|ذهب|کجا می‌ری؟|کجا می‌روید؟|Where are you going?|إلى أين تذهب؟
+آمدن|āmadan|to come|جاء|کی میای؟|کی می‌آیید؟|When are you coming?|متى تأتي؟
+دیدن|didan|to see|رأى|فیلمو دیدی؟|فیلم را دیدید؟|Did you see the film?|هل شاهدت الفيلم؟
+خواستن|khāstan|to want|أراد|چی می‌خوای؟|چه می‌خواهید؟|What do you want?|ماذا تريد؟
+لطفاً|lotfan|please|من فضلك|لطفاً یواش‌تر بگو.|لطفاً آهسته‌تر بگویید.|Please speak more slowly.|تكلّم ببطء من فضلك.`.split('\n').map(x=>x.split('|'));
+$('wh').textContent=['هر روز یک واژه','A word a day','كلمة كل يوم'][k];$('wprev').textContent=UI[L][2];$('wnext').textContent=UI[L][3];
+$('wpick').innerHTML=WD.map((x,n)=>`<option value="${n}">${x[0]}</option>`).join('');
+let wi=0;
+const wshow=n=>{wi=(n+WD.length)%WD.length;const x=WD[wi];$('wpick').value=wi;
+$('wc').innerHTML=`<h2 lang="fa" dir="rtl">${words(x[0])}</h2><p><span dir="ltr">${x[1]}</span> <button id="say">🔊</button> <a target="_blank" rel="noopener" href="https://translate.google.com/?sl=fa&tl=en&op=translate&text=${encodeURIComponent(x[0])}">Google Translate</a></p><p>${x[3]} | <span dir="ltr">${x[2]}</span></p><div class="tr" lang="fa" dir="rtl"><p><b>عامیانه:</b> ${words(x[4])}</p><p><b>رسمی:</b> ${words(x[5])}</p></div><p lang="ar" dir="rtl">${x[7]}</p><p lang="en" dir="ltr">${x[6]}</p>`;
+$('say').onclick=()=>{const v=window.speechSynthesis&&speechSynthesis.getVoices().find(v=>v.lang.startsWith('fa'));if(!v){$('say').textContent=['صدای فارسی در این دستگاه نیست','No Persian voice on this device','لا يوجد صوت فارسي'][k];return}const u=new SpeechSynthesisUtterance(x[4]);u.voice=v;u.lang=v.lang;speechSynthesis.speak(u)}};
+if(window.speechSynthesis)speechSynthesis.getVoices();
+$('wpick').onchange=e=>wshow(+e.target.value);$('wprev').onclick=()=>wshow(wi-1);$('wnext').onclick=()=>wshow(wi+1);
+const now=new Date();wshow(Math.floor((now-now.getTimezoneOffset()*6e4)/864e5));
 </script></body></html>
