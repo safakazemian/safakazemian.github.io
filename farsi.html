@@ -8,18 +8,17 @@ a{color:var(--acc)}button,select{font:inherit;background:var(--card);color:var(-
 article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);padding:1rem;margin-top:1rem}
 .w{color:inherit;text-decoration:none;border-bottom:1px dotted var(--acc)}.tr{border-top:1px solid var(--line);margin-top:1rem}h2,h3{margin:.3rem 0;color:var(--acc)}main p,main li{text-align:justify;text-align-last:start}
 h1,main>p:has(button),main>p:has(a:only-child){text-align:center;text-align-last:center}
-.intro{margin:1.2rem 0;padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:.5rem}
-button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-button{cursor:pointer}
 </style></head>
 <body><main><p><a href="index.html" id="back"></a></p><h1 id="h"></h1><p id="help"></p>
-<section class="intro" aria-label="راهنمای استفاده">
-<p><strong><span lang="fa">در این صفحه چه می‌آموزید؟</span><span lang="en">What will you learn here?</span><span lang="ar">ماذا ستتعلّم هنا؟</span></strong></p>
-<p><span lang="fa">شش داستان کوتاه همراه با ترجمهٔ انگلیسی و عربی، واژه‌های کلیدی، پرسش‌های درک مطلب و تمرین جمله‌سازی ارائه شده است. سپس می‌توانید واژه‌های پرکاربرد را در گفتار روزمره و شکل رسمی آن‌ها مقایسه کنید.</span><span lang="en">This page offers six short stories with English and Arabic translations, key vocabulary, reading-comprehension questions, and a sentence-building activity. You can also compare common words in everyday speech and formal Persian.</span><span lang="ar">تضمّ هذه الصفحة ست قصص قصيرة مع ترجمتها إلى الإنجليزية والعربية، ومفردات أساسية، وأسئلة للفهم، وتمرين على تكوين الجمل. كما يمكنك مقارنة الكلمات الشائعة في الحديث اليومي بصيغها الرسمية.</span></p>
-<p class="tr"><strong><span lang="fa">روش پیشنهادی:</span><span lang="en">Suggested method:</span><span lang="ar">طريقة مقترحة:</span></strong> <span lang="fa">ابتدا متن فارسی را بخوانید؛ سپس فقط در صورت نیاز به ترجمه مراجعه کنید. در پایان، به پرسش‌ها پاسخ دهید و یک جمله با واژه‌های تازه بسازید.</span><span lang="en">Read the Persian text first; consult the translation only when needed. Then answer the questions and write a sentence using a new word.</span><span lang="ar">اقرأ النص الفارسي أولًا، ثم ارجع إلى الترجمة عند الحاجة فقط. أجب بعد ذلك عن الأسئلة، واكتب جملة باستخدام كلمة جديدة.</span></p>
-</section>
-<p><button id="prev"></button> <select id="pick"></select> <button id="next"></button></p><article id="c" aria-live="polite"></article><h2 style="margin-top:2.5rem"><span lang="fa">واژه‌ها در گفتار روزمره و زبان رسمی</span><span lang="en">Words in everyday and formal Persian</span><span lang="ar">المفردات في الحديث اليومي والفارسية الرسمية</span></h2><p lang="fa" dir="rtl" style="margin-top:2.5rem">در گفتار روزمره بعضی واژه‌ها کوتاه می‌شوند: «خانه» می‌شود «خونه»، «می‌روم» می‌شود «می‌رم» و «را» می‌شود «رو» یا «ـو». در نوشتهٔ رسمی شکل کامل به کار می‌رود.</p>
-<h2 id="wh" style="margin-top:2.5rem"></h2><p><button id="wprev"></button> <select id="wpick"></select> <button id="wnext"></button></p><article id="wc" aria-live="polite"></article>
+<article id="lesson"><h2>درس نمونه (A1): خانوادهٔ من</h2><p lang="fa" dir="rtl" class="tap">سلام. اسم من نیما است. من دانشجو هستم. خانوادهٔ من چهار نفر است. پدرم معلم است. مادرم پزشک است. خواهرم سارا ده سال دارد. ما در مشهد زندگی می‌کنیم.</p><p lang="ar" dir="rtl">مرحبًا. اسمي نيما. أنا طالب. عائلتي أربعة أفراد. أبي معلّم. أمي طبيبة. أختي سارا عمرها عشر سنوات. نحن نسكن في مشهد.</p><p lang="en" dir="ltr">Hello. My name is Nima. I am a student. There are four people in my family. My father is a teacher. My mother is a doctor. My sister Sara is ten. We live in Mashhad.</p>
+<p><button id="listen">🔊 شنیدن متن</button></p>
+<h3>واژه‌ها</h3><ul><li><b class="tap">اسم</b> | <span dir="ltr">name</span> | اسم</li><li><b class="tap">دانشجو</b> | <span dir="ltr">student</span> | طالب جامعي</li><li><b class="tap">پدر</b> | <span dir="ltr">father</span> | أب</li><li><b class="tap">مادر</b> | <span dir="ltr">mother</span> | أم</li><li><b class="tap">خواهر</b> | <span dir="ltr">sister</span> | أخت</li><li><b class="tap">زندگی کردن</b> | <span dir="ltr">to live</span> | سكن</li></ul>
+<h3>دستور</h3><p lang="fa" dir="rtl" class="tap">«ـَم» یعنی «مالِ من»: پدرم، مادرم، اسمم.</p><p lang="ar" dir="rtl">اللاحقة «ـَم» تعني ياء المتكلم: پدرم (أبي)، مادرم (أمي)، اسمم (اسمي).</p><p lang="en" dir="ltr">The ending “-am” means “my”: pedaram (my father), mādaram (my mother), esmam (my name).</p>
+<h3>درک مطلب</h3><p lang="fa" dir="rtl" class="tap">خانوادهٔ نیما چند نفر است؟ مادرش چه کاره است؟</p><p lang="ar" dir="rtl">كم عدد أفراد عائلة نيما؟ ما عمل أمه؟</p><p lang="en" dir="ltr">How many people are in Nima’s family? What is his mother’s job?</p>
+<h3>نوشتن</h3><p lang="fa" dir="rtl" class="tap">خانوادهٔ خود را در سه جمله معرفی کنید.</p><p lang="ar" dir="rtl">عرّف عائلتك في ثلاث جمل.</p><p lang="en" dir="ltr">Introduce your family in three sentences.</p>
+<h3>آزمون</h3><p>سارا <span dir="ltr">___</span> است. (خواهر + من)</p><details><summary>پاسخ</summary>خواهرم</details></article>
+<p><button id="prev"></button> <select id="pick"></select> <button id="next"></button></p><article id="c"></article><p lang="fa" dir="rtl" style="margin-top:2.5rem">در گفتار روزمره بعضی واژه‌ها کوتاه می‌شوند: «خانه» می‌شود «خونه»، «می‌روم» می‌شود «می‌رم» و «را» می‌شود «رو» یا «ـو». در نوشتهٔ رسمی شکل کامل به کار می‌رود.</p>
+<h2 id="wh" style="margin-top:2.5rem"></h2><p><button id="wprev"></button> <select id="wpick"></select> <button id="wnext"></button></p><article id="wc"></article>
 </main>
 <script>
 const T=['فارسی بیاموزیم', 'Learn Persian', 'لنتعلّم الفارسية'];
@@ -42,7 +41,7 @@ const Q=`دانه، ریشه، جوانه|پیرمرد چه کاشت؟|چرا د
 نامه، نشانی، سلام|سارا نامه را کجا پیدا کرد؟|در پایان چه شد؟
 ساعت، عجله، درست کردن|پدر چه پیشنهادی داد؟|چرا کسی ساعت را درست نکرد؟
 پرنده، دانه، دوستی|رضا برای پرنده چه گذاشت؟|رضا چه فهمید؟`.split('\n').map(l=>l.split('|'));
-const extra=q=>`<div class="tr" lang="fa" dir="rtl"><p><b>سطح پیشنهادی:</b> مقدماتی (برای شروع خواندن متن‌های کوتاه)</p><p><b>واژه‌های مهم:</b> ${words(q[0])}</p><p><b>درک مطلب:</b></p><ol><li>${words(q[1])}</li><li>${words(q[2])}</li></ol><p><b>تمرین:</b> با یکی از واژه‌های مهم یک جمله بسازید و بلند بخوانید.</p></div>`;
+const extra=q=>`<div class="tr" lang="fa" dir="rtl"><p><b>سطح:</b> مقدماتی</p><p><b>واژه‌های مهم:</b> ${words(q[0])}</p><p><b>درک مطلب:</b></p><ol><li>${words(q[1])}</li><li>${words(q[2])}</li></ol><p><b>تمرین:</b> با یکی از واژه‌های مهم یک جمله بسازید و بلند بخوانید.</p></div>`;
 const view=x=>`<div lang="fa" dir="rtl"><h2>${x[0]}</h2><p>${words(x[1])}</p></div><p class="tr" lang="ar" dir="rtl">${x[3]}</p><p class="tr" lang="en" dir="ltr">${x[2]}</p>${extra(Q[D.indexOf(x)])}`;
 const d=new Date(),today=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)%D.length;
 let i=today;
@@ -105,11 +104,11 @@ $('wpick').innerHTML=WD.map((x,n)=>`<option value="${n}">${x[0]}</option>`).join
 let wi=0;
 const wshow=n=>{wi=(n+WD.length)%WD.length;const x=WD[wi];$('wpick').value=wi;
 $('wc').innerHTML=`<h2 lang="fa" dir="rtl">${words(x[0])}</h2><p><span dir="ltr">${x[1]}</span> <button id="say">🔊</button> <a target="_blank" rel="noopener" href="https://translate.google.com/?sl=fa&tl=en&op=translate&text=${encodeURIComponent(x[0])}">Google Translate</a></p><p>${x[3]} | <span dir="ltr">${x[2]}</span></p><div class="tr" lang="fa" dir="rtl"><p><b>عامیانه:</b> ${words(x[4])}</p><p><b>رسمی:</b> ${words(x[5])}</p></div><p lang="ar" dir="rtl">${x[7]}</p><p lang="en" dir="ltr">${x[6]}</p>`;
-$('say').onclick=()=>{const v=window.speechSynthesis&&speechSynthesis.getVoices().find(v=>v.lang.startsWith('fa'));if(!window.speechSynthesis||!v){$('say').textContent=['امکان پخش صدای فارسی در این مرورگر فراهم نیست','Persian speech is not available in this browser','النطق الفارسي غير متاح في هذا المتصفح'][k];return}const u=new SpeechSynthesisUtterance(x[4]);u.voice=v;u.lang=v.lang;speechSynthesis.speak(u)}};
-if(window.speechSynthesis){
-  speechSynthesis.getVoices();
-  speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
-}
+$('say').onclick=()=>{const v=window.speechSynthesis&&speechSynthesis.getVoices().find(v=>v.lang.startsWith('fa'));if(!v){$('say').textContent=['صدای فارسی در این دستگاه نیست','No Persian voice on this device','لا يوجد صوت فارسي'][k];return}const u=new SpeechSynthesisUtterance(x[4]);u.voice=v;u.lang=v.lang;speechSynthesis.speak(u)}};
+if(window.speechSynthesis)speechSynthesis.getVoices();
 $('wpick').onchange=e=>wshow(+e.target.value);$('wprev').onclick=()=>wshow(wi-1);$('wnext').onclick=()=>wshow(wi+1);
 const now=new Date();wshow(Math.floor((now-now.getTimezoneOffset()*6e4)/864e5));
+</script><script>
+document.querySelectorAll('#lesson .tap').forEach(e=>e.innerHTML=words(e.textContent));
+$('listen').onclick=()=>{const s=window.speechSynthesis,v=s&&s.getVoices().find(v=>v.lang.startsWith('fa'));if(!v){$('listen').textContent='صدای فارسی در این دستگاه نیست';return}const u=new SpeechSynthesisUtterance(document.querySelector('#lesson .tap').textContent);u.voice=v;u.lang=v.lang;u.rate=.8;s.cancel();s.speak(u)};
 </script></body></html>
