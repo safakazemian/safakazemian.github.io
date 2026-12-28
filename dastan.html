@@ -43,10 +43,11 @@ h1,main>p:has(button),main>p:has(a:only-child){text-align:center;text-align-last
 <p><a href="./" style="color:var(--acc)">بازگشت به سایت</a></p>
 <h1>چه داستان یا رمانی بخوانم؟</h1>
 
-<p class="m">به پرسش‌ها پاسخ دهید تا از میان <span id="n"></span> کتاب پیشنهاد بگیرید.</p>
-<details id="mine" open><summary>فهرست پیشنهادی من</summary>
+<p class="m">به پرسش‌ها پاسخ دهید تا از میان <span id="n"></span> کتاب پیشنهاد بگیرید. این راهنما برای پیشنهاد اولیه است؛ سلیقه و تجربهٔ خواندن شما در انتخاب نهایی اهمیت دارد.</p>
+<p class="m" role="note">رابط پرسش‌نامه در حال حاضر فارسی است. نام نویسنده و معرفی کوتاه هر اثر نمایش داده می‌شود؛ اطلاعات ناشر، مترجم و نوبت چاپ باید بر اساس نسخه‌ای که در دسترس دارید بررسی شود.</p>
+<details id="mine" open><summary>فهرست پیشنهادی من و پیگیری مطالعه</summary>
 <p>برای آغاز، این ۱۸ کتاب را در سه مرحله پیشنهاد می‌دهم. هر کتابی را که خواندید علامت بزنید.</p>
-<p><strong id="pt" aria-live="polite"></strong></p><progress id="pg" max="18" value="0"></progress>
+<p><strong id="pt" aria-live="polite"></strong></p><progress id="pg" max="18" value="0" aria-label="درصد پیشرفت مطالعه"></progress>
 <h3>مرحلهٔ اول: آغاز</h3>
 <ol>
 <li><strong>مردی به نام اوه</strong><br>برای فهم تنهایی و مهربانی. <button type="button" class="sm" data-b="مردی به نام اوه" aria-pressed="false">خواندم</button></li>
@@ -282,11 +283,14 @@ if(l)add('l',20,near(b[4],l),'نثر');
 if(z)add('z',15,near(b[6],z),'حجم');
 let s=max?got/max:null;
 if(L){const sim=.4*jac(b[2],L[2])+.3*jac(b[3],L[3])+.1*near(b[4],L[4])+.1*near(b[5],L[5])+.05*near(b[6],L[6])+(b[1]===L[1]?.05:0);s=s===null?sim:.65*s+.35*sim;if(sim>=.6)why.push('شباهت به «'+L[0]+'»')}
-return{b,s,why,miss:m&&!sc(b).includes(m),k:(m&&sc(b).includes(m)?1:0)+(q&&fm(b)===q?1:0)+(s||0)+Math.random()*.03}}).sort((x,y)=>y.k-x.k)}
+return{b,s,why,miss:m&&!sc(b).includes(m),k:(m&&sc(b).includes(m)?1:0)+(q&&fm(b)===q?1:0)+(s||0)}}).sort((x,y)=>y.k-x.k||x.b[0].localeCompare(y.b[0],'fa'))}
 // هر دسته سه کتاب: بدون نویسندهٔ تکراری و با تنوع فضا
 function pages(list){const out=[],pool=[...list];while(pool.length){const top=[];while(top.length<3){let best=null,bs=-9;for(const c of pool){if(top.some(t=>t.b[1]===c.b[1]))continue;const v=c.k-.08*top.filter(t=>t.b[2][0]===c.b[2][0]).length;if(v>bs){bs=v;best=c}}if(!best)break;top.push(best);pool.splice(pool.indexOf(best),1)}out.push(top)}return out}
 const fa=n=>n.toLocaleString('fa-IR');
-const card=({b,s,why,miss})=>`<article><h3>${b[0]}</h3><p class="m">${b[1]}${s==null?'':' | هماهنگی '+fa(Math.round(s*100))+'٪'}</p><p>${b[8]}.</p>${miss?'<p class="m">کتاب دیگری در سبک انتخابی با شرایط شما نمانده؛ این نزدیک‌ترین گزینه است.</p>':''}${why&&why.length?`<p class="m">دلیل پیشنهاد: ${why.join('، ')}</p>`:''}<p class="m"><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('site:ketabrah.com '+b[0]+' '+b[1])}">جست‌وجو در کتابراه</a> <button type="button" class="sm" data-t="${b[0]}">خوانده‌ام</button></p></article>`;
+const level=v=>['','ساده','متوسط','چالشی'][+v]||'نامشخص';
+const volume=v=>['','کوتاه','متوسط','بلند'][+v]||'نامشخص';
+const darkness=v=>['','کم','متوسط','زیاد'][+v]||'نامشخص';
+const card=({b,s,why,miss})=>`<article><h3>${b[0]}</h3><p class="m">${b[1]}${s==null?'':' | میزان انطباق '+fa(Math.round(s*100))+'٪'}</p><p>${b[8]}.</p><p class="m"><b>راهنمای انتخاب:</b> دشواری نثر: ${level(b[4])} · حجم: ${volume(b[6])} · تلخی محتوا: ${darkness(b[5])}</p>${miss?'<p class="m">کتاب دیگری در سبک انتخابی با شرایط شما نمانده؛ این نزدیک‌ترین گزینه است.</p>':''}${why&&why.length?`<p class="m">دلیل پیشنهاد: ${why.join('، ')}</p>`:''}<p class="m"><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('site:ketabrah.com '+b[0]+' '+b[1])}">جست‌وجو در کتابراه</a> <button type="button" class="sm" data-t="${b[0]}">خوانده‌ام</button></p></article>`;
 function show(){r.innerHTML=ranked.length?ranked[page].map(card).join('')+(ranked.length>1?'<button type="button" id="more">سه کتاب دیگر</button>':''):'<p>کتابی پیدا نشد. تلخی یا زبان اصلی را تغییر دهید، یا فهرست خوانده‌ها را پاک کنید.</p>'}
 const go=()=>{ranked=pages(rank());page=0;show()};
 f.onsubmit=e=>{e.preventDefault();go();r.scrollIntoView()};

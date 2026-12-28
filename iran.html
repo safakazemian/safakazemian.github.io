@@ -8,9 +8,17 @@ a{color:var(--acc)}button,select{font:inherit;background:var(--card);color:var(-
 article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);padding:1rem;margin-top:1rem}
 .w{color:inherit;text-decoration:none;border-bottom:1px dotted var(--acc)}.tr{border-top:1px solid var(--line);margin-top:1rem}h2,h3{margin:.3rem 0;color:var(--acc)}main p,main li{text-align:justify;text-align-last:start}
 h1,main>p:has(button),main>p:has(a:only-child){text-align:center;text-align-last:center}
+.intro{margin:1.2rem 0;padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:.5rem}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button{cursor:pointer}
 </style></head>
 <body><main><p><a href="index.html" id="back"></a></p><h1 id="h"></h1><p id="help"></p>
-<p><button id="prev"></button> <select id="pick"></select> <button id="next"></button></p><article id="c"></article></main>
+<section class="intro">
+<p><strong><span lang="fa">ایران‌شناسی؛ آشنایی از مسیر شهرها</span><span lang="en">Discovering Iran through its cities</span><span lang="ar">التعرّف على إيران من خلال مدنها</span></strong></p>
+<p><span lang="fa">در این بخش با بیست شهر ایران از دریچهٔ فرهنگ، آثار تاریخی، خوراک و سوغات، راه‌های دسترسی، طبیعت و چهره‌های ادبی و علمی آشنا می‌شوید.</span><span lang="en">Explore twenty Iranian cities through their culture, historical sites, food and souvenirs, routes, natural landscapes, and literary and scholarly figures.</span><span lang="ar">تعرّف على عشرين مدينة إيرانية من خلال ثقافتها ومعالمها التاريخية وأطعمتها وهداياها التذكارية وطرق الوصول إليها وطبيعتها وأعلامها الأدبية والعلمية.</span></p>
+<p class="tr"><span lang="fa">برای هر شهر، یکی از نام‌ها یا موضوع‌های معرفی‌شده را انتخاب کنید و دربارهٔ آن سه جمله بنویسید. این فعالیت کوتاه می‌تواند تمرینی برای خواندن، نوشتن و گسترش واژگان فارسی باشد.</span><span lang="en">For each city, choose one of the people or topics presented and write three sentences about it. This short activity offers practice in Persian reading, writing, and vocabulary development.</span><span lang="ar">اختر في كل مدينة اسمًا أو موضوعًا من الموضوعات المعروضة، واكتب عنه ثلاث جمل. يتيح هذا النشاط القصير التدريب على القراءة والكتابة وتوسيع المفردات الفارسية.</span></p>
+</section>
+<p><button id="prev"></button> <select id="pick"></select> <button id="next"></button></p><article id="c" aria-live="polite"></article></main>
 <script>
 const T=['ایران\u200cشناسی', 'Iranian studies', 'التعرّف على إيران'];
 let L='fa';try{L=localStorage.getItem('lg')||'fa'}catch(e){}
@@ -67,8 +75,8 @@ const G=`35.7,51.4,Alborz,Golestan Palace
 const xy=(lat,lon)=>[(lon-44)*10,(40-lat)*11.5];
 const IR='44.8,39.7 46.5,38.9 48,39.6 49,37.7 50.2,37.4 51.5,36.7 53.9,36.9 55.4,38.1 57.3,38.2 60.3,36.6 61.1,35.7 60.5,34 60.9,31.5 61.7,31.4 60.9,29.9 62.8,28.3 63.3,26.6 61.6,25.2 57.3,25.8 56.4,27.2 54.7,26.5 51.4,28 50,30.2 48.5,29.9 47.7,31 47.4,32.4 45.5,34 46.1,35 45.4,36 44.3,37.9'.split(' ').map(p=>{const [o,a]=p.split(',');return xy(a,o).join(',')}).join(' ');
 const map=g=>{const [x,y]=xy(g[0],g[1]);return `<svg viewBox="-5 0 205 180" role="img" aria-label="${['جایگاه در ایران','Location in Iran','الموقع في إيران'][k]}" style="display:block;width:min(100%,18rem);margin:auto"><polygon points="${IR}" fill="none" stroke="currentColor"/><circle cx="${x}" cy="${y}" r="5" fill="var(--acc)"/></svg>`};
-const pics=g=>[g[2],g[3]].map(t=>`<figure data-t="${t}" style="margin:1rem 0" hidden><img alt="${t}" style="width:100%;border-radius:.4rem"><figcaption dir="ltr"><a target="_blank" rel="noopener">${t} (Wikipedia)</a></figcaption></figure>`).join('');
-const load=()=>document.querySelectorAll('figure[data-t]').forEach(f=>fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(f.dataset.t.replace(/ /g,'_'))).then(r=>r.json()).then(j=>{if(!j.thumbnail)return;f.querySelector('img').src=j.thumbnail.source;f.querySelector('a').href=j.content_urls.desktop.page;f.hidden=false}).catch(()=>{}));
+const pics=g=>[g[2],g[3]].map(t=>`<figure data-t="${t}" style="margin:1rem 0" hidden><img alt="${t}" hidden style="width:100%;border-radius:.4rem"><figcaption dir="ltr"><a target="_blank" rel="noopener">${t} (Wikipedia)</a><span class="img-note"></span></figcaption></figure>`).join('');
+const load=()=>document.querySelectorAll('figure[data-t]').forEach(f=>fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(f.dataset.t.replace(/ /g,'_'))).then(r=>r.json()).then(j=>{f.hidden=false;if(j.content_urls?.desktop?.page)f.querySelector('a').href=j.content_urls.desktop.page;if(j.thumbnail){f.querySelector('img').src=j.thumbnail.source;f.querySelector('img').hidden=false}else{f.querySelector('.img-note').textContent=' — تصویر در دسترس نیست'}}).catch(()=>{f.hidden=false;f.querySelector('.img-note').textContent=' — دریافت اطلاعات تصویر ممکن نشد'}));
 const P=`فروغ فرخزاد، جلال آل‌احمد~Forough Farrokhzad, Jalal Al-e Ahmad~فروغ فرخزاد، جلال آل أحمد
 فردوسی (توس)، اخوان ثالث~Ferdowsi (Tus), Akhavan-Sales~الفردوسي (طوس)، أخوان ثالث
 کمال‌الدین اسماعیل، صائب~Kamal al-Din Esmail, Saeb~كمال الدين إسماعيل، صائب
