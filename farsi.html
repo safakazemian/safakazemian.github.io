@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>فارسی بیاموزیم</title>
+<style>:root{--bg:#f4efe6;--ink:#1d1b18;--card:#fbf8f2;--line:#d9d0c0;--acc:#855a17;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#121110;--ink:#ece6d8;--card:#191714;--line:#2c2924;--acc:#d9a95a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/2 Vazirmatn,Tahoma,sans-serif}main{max-width:40rem;margin:auto;padding:1.5rem 1rem 3rem}
+a{color:var(--acc)}button,select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.4rem;padding:.2rem .8rem}
+article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);padding:1rem;margin-top:1rem}
+.w{color:inherit;text-decoration:none;border-bottom:1px dotted var(--acc)}.tr{border-top:1px solid var(--line);margin-top:1rem}h2,h3{margin:.3rem 0;color:var(--acc)}</style></head>
+<body><main><p><a href="index.html" id="back"></a></p><h1 id="h"></h1><p id="help"></p>
+<p><button id="prev"></button> <select id="pick"></select> <button id="next"></button></p><article id="c"></article></main>
+<script>
+const T=['فارسی بیاموزیم', 'Learn Persian', 'لنتعلّم الفارسية'];
+let L='fa';try{L=localStorage.getItem('lg')||'fa'}catch(e){}
+const UI={fa:['بازگشت به سایت','روی هر واژه بزنید تا ترجمه‌اش در گوگل ترنسلیت باز شود.','قبلی','بعدی'],en:['Back to site','Tap a Persian word to open it in Google Translate.','Previous','Next'],ar:['العودة إلى الموقع','اضغط على أي كلمة فارسية لترجمتها في ترجمة Google.','السابق','التالي']};
+const k=['fa','en','ar'].indexOf(L),$=id=>document.getElementById(id);
+document.documentElement.lang=L;document.documentElement.dir=L==='en'?'ltr':'rtl';
+$('h').textContent=T[k];$('back').textContent=UI[L][0];$('help').textContent=UI[L][1];$('prev').textContent=UI[L][2];$('next').textContent=UI[L][3];
+const words=t=>t.split(' ').map(w=>`<a class="w" target="_blank" rel="noopener" href="https://translate.google.com/?sl=fa&tl=${L==='ar'?'ar':'en'}&op=translate&text=${encodeURIComponent(w.replace(/[.،؛:!؟«»]/g,''))}">${w}</a>`).join(' ');
+const D=`دانهٔ صبور|پیرمردی دانه‌ای در باغ کاشت. نوه‌اش هر روز پرسید: «چرا سبز نمی‌شود؟» پیرمرد گفت: «دارد ریشه می‌دواند.» بهار که رسید، جوانه‌ای کوچک سر زد.|The patient seed. An old man planted a seed in the garden. Every day his grandchild asked, “Why doesn’t it sprout?” He said, “It is growing roots.” When spring came, a small shoot appeared.|البذرة الصبورة. زرع شيخ بذرة في الحديقة. كان حفيده يسأل كل يوم: «لماذا لا تنبت؟» فقال الشيخ: «إنها تمدّ جذورها». ولما جاء الربيع ظهر برعم صغير.
+چتر آبی|باران تندی می‌بارید. مینا چترش را با زنی غریبه قسمت کرد. هر دو کمی خیس شدند، اما خندیدند. فردا آن زن معلم تازهٔ مینا بود.|The blue umbrella. It was raining hard. Mina shared her umbrella with a stranger. Both got a little wet, but they laughed. The next day the woman was Mina’s new teacher.|المظلة الزرقاء. كان المطر غزيرًا. تقاسمت مينا مظلتها مع امرأة غريبة. ابتلّتا قليلًا لكنهما ضحكتا. وفي الغد كانت المرأة معلمة مينا الجديدة.
+نان گرم|علی صبح زود به نانوایی رفت. در راه، همسایهٔ بیمارش را به یاد آورد. یک نان بیشتر خرید و در خانهٔ او را زد. آن روز صبحانه خوشمزه‌تر بود.|Warm bread. Ali went to the bakery early. On the way he remembered his sick neighbor. He bought an extra loaf and knocked on the door. Breakfast tasted better that day.|الخبز الدافئ. ذهب علي إلى المخبز باكرًا. تذكّر في الطريق جاره المريض. اشترى رغيفًا إضافيًا وطرق بابه. كان الفطور ألذّ في ذلك اليوم.
+نامهٔ قدیمی|سارا در کتاب مادربزرگ نامه‌ای پیدا کرد. نامه از دوستی دور بود. سارا نشانی او را یافت و سلام مادربزرگ را رساند. دو دوست پس از سال‌ها با هم حرف زدند.|The old letter. Sara found a letter in her grandmother’s book. It was from a faraway friend. Sara found the friend’s address and sent greetings. After many years the two friends spoke.|الرسالة القديمة. وجدت سارا رسالة في كتاب جدتها. كانت من صديقة بعيدة. عثرت سارا على عنوانها وأوصلت سلام الجدة. وتحدثت الصديقتان بعد سنوات.
+ساعت ایستاده|ساعت دیواری خانه ایستاد. پدر گفت: «امروز عجله نکنیم.» همه با هم چای نوشیدند و حرف زدند. شب کسی یادش نبود ساعت را درست کند.|The stopped clock. The wall clock stopped. Father said, “Let’s not hurry today.” They all drank tea and talked. At night no one remembered to fix it.|الساعة المتوقفة. توقفت ساعة الحائط. قال الأب: «لا نستعجل اليوم». شرب الجميع الشاي وتحدثوا. وفي الليل لم يتذكر أحد إصلاحها.
+پرنده و پنجره|پرنده‌ای خسته پشت پنجره نشست. رضا برایش آب و دانه گذاشت. پرنده فردا دوباره آمد و آواز خواند. رضا فهمید که دوستی آرام ساخته می‌شود.|The bird and the window. A tired bird sat by the window. Reza left it water and seeds. It came again the next day and sang. Reza learned that friendship is built slowly.|الطائر والنافذة. حطّ طائر متعب عند النافذة. وضع له رضا ماءً وحبوبًا. عاد في الغد وغرّد. فهم رضا أن الصداقة تُبنى على مهل.`.split('\n').map(x=>x.split('|'));
+const name=x=>x[0];
+const view=x=>`<div lang="fa" dir="rtl"><h2>${x[0]}</h2><p>${words(x[1])}</p></div><p class="tr" lang="ar" dir="rtl">${x[3]}</p><p class="tr" lang="en" dir="ltr">${x[2]}</p>`;
+const d=new Date(),today=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)%D.length;
+let i=today;
+$('pick').innerHTML=D.map((x,n)=>`<option value="${n}">${name(x)}</option>`).join('');
+const show=n=>{i=(n+D.length)%D.length;$('pick').value=i;$('c').innerHTML=view(D[i])};
+$('pick').onchange=e=>show(+e.target.value);$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);show(today);
+</script></body></html>

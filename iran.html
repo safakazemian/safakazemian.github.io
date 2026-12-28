@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ایران‌شناسی</title>
+<style>:root{--bg:#f4efe6;--ink:#1d1b18;--card:#fbf8f2;--line:#d9d0c0;--acc:#855a17;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#121110;--ink:#ece6d8;--card:#191714;--line:#2c2924;--acc:#d9a95a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/2 Vazirmatn,Tahoma,sans-serif}main{max-width:40rem;margin:auto;padding:1.5rem 1rem 3rem}
+a{color:var(--acc)}button,select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.4rem;padding:.2rem .8rem}
+article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);padding:1rem;margin-top:1rem}
+.w{color:inherit;text-decoration:none;border-bottom:1px dotted var(--acc)}.tr{border-top:1px solid var(--line);margin-top:1rem}h2,h3{margin:.3rem 0;color:var(--acc)}</style></head>
+<body><main><p><a href="index.html" id="back"></a></p><h1 id="h"></h1><p id="help"></p>
+<p><button id="prev"></button> <select id="pick"></select> <button id="next"></button></p><article id="c"></article></main>
+<script>
+const T=['ایران\u200cشناسی', 'Iranian studies', 'التعرّف على إيران'];
+let L='fa';try{L=localStorage.getItem('lg')||'fa'}catch(e){}
+const UI={fa:['بازگشت به سایت','روی هر واژه بزنید تا ترجمه‌اش در گوگل ترنسلیت باز شود.','قبلی','بعدی'],en:['Back to site','Tap a Persian word to open it in Google Translate.','Previous','Next'],ar:['العودة إلى الموقع','اضغط على أي كلمة فارسية لترجمتها في ترجمة Google.','السابق','التالي']};
+const k=['fa','en','ar'].indexOf(L),$=id=>document.getElementById(id);
+document.documentElement.lang=L;document.documentElement.dir=L==='en'?'ltr':'rtl';
+$('h').textContent=T[k];$('back').textContent=UI[L][0];$('help').textContent=UI[L][1];$('prev').textContent=UI[L][2];$('next').textContent=UI[L][3];
+const words=t=>t.split(' ').map(w=>`<a class="w" target="_blank" rel="noopener" href="https://translate.google.com/?sl=fa&tl=${L==='ar'?'ar':'en'}&op=translate&text=${encodeURIComponent(w.replace(/[.،؛:!؟«»]/g,''))}">${w}</a>`).join(' ');
+const D=`تهران~Tehran~طهران|پایتخت و مرکز هنر~Capital and arts hub~العاصمة ومركز الفنون|کاخ گلستان، برج آزادی~Golestan Palace, Azadi Tower~قصر كلستان، برج آزادي|آجیل~Mixed nuts~المكسرات|arg|دامنه‌های البرز، دربند~Alborz foothills, Darband~سفوح البرز، دربند
+مشهد~Mashhad~مشهد|شهر زیارت و ادب~Pilgrimage and letters~مدينة الزيارة والأدب|حرم امام رضا، آرامگاه فردوسی~Imam Reza Shrine, Ferdowsi’s tomb~مرقد الإمام الرضا، ضريح الفردوسي|زعفران~Saffron~الزعفران|arg|کوه‌های هزارمسجد~Hezar Masjed mountains~جبال هزار مسجد
+اصفهان~Isfahan~أصفهان|هنرهای دستی و معماری~Crafts and architecture~الحرف والعمارة|میدان نقش جهان، سی‌وسه‌پل~Naqsh-e Jahan Square, Si-o-se-pol~ميدان نقش جهان، جسر سي وسه بل|گز~Gaz nougat~حلوى الگز|arg|زاینده‌رود، کوه صفه~Zayandeh River, Mount Soffeh~نهر زاينده رود، جبل صفة
+شیراز~Shiraz~شيراز|شهر حافظ و سعدی~City of Hafez and Saadi~مدينة حافظ وسعدي|حافظیه، تخت جمشید در نزدیکی~Hafez’s tomb, nearby Persepolis~ضريح حافظ، برسبوليس القريبة|بهارنارنج و مسقطی~Orange blossom and masghati~زهر النارنج والمسقطي|arg|باغ ارم، دریاچهٔ مهارلو~Eram Garden, Maharlu Lake~حديقة إرم، بحيرة مهارلو
+تبریز~Tabriz~تبريز|فرش و جنبش مشروطه~Carpets and the Constitutional Revolution~السجاد والحركة الدستورية|بازار تاریخی، مسجد کبود~Grand Bazaar, Blue Mosque~البازار التاريخي، المسجد الأزرق|قرابیه~Ghorabiye cookies~حلوى القرابية|arg|کوه سهند~Mount Sahand~جبل سهند
+یزد~Yazd~يزد|معماری خشتی و بادگیر~Adobe and windcatchers~العمارة الطينية وملاقف الهواء|مسجد جامع، آتشکده~Jameh Mosque, Fire Temple~المسجد الجامع، معبد النار|باقلوا و ترمه~Baklava and termeh~البقلاوة ونسيج الترمة|arg|شیرکوه و کویر~Shirkuh and desert~جبل شيركوه والصحراء
+کرمان~Kerman~كرمان|پته‌دوزی~Pateh embroidery~تطريز البته|مجموعهٔ گنجعلی‌خان، باغ شاهزاده~Ganjali Khan complex, Shazdeh Garden~مجمع كنج علي خان، حديقة شاهزاده|پسته و کلمپه~Pistachios and kolompeh~الفستق والكلمبة|arg|کلوت‌های لوت~Lut yardangs~كلوتات صحراء لوت
+کاشان~Kashan~كاشان|گلاب‌گیری~Rosewater making~تقطير ماء الورد|باغ فین، خانهٔ طباطبایی‌ها~Fin Garden, Tabatabaei House~حديقة فين، بيت الطباطبائي|گلاب~Rosewater~ماء الورد|rg|کویر مرنجاب~Maranjab Desert~صحراء مرنجاب
+همدان~Hamadan~همدان|شهر کهن هگمتانه~Ancient Ecbatana~إكباتانا العريقة|آرامگاه ابن‌سینا، گنج‌نامه~Avicenna’s tomb, Ganjnameh~ضريح ابن سينا، كنج نامه|سفال لالجین~Lalejin pottery~فخار لالجين|arg|کوه الوند، غار علیصدر~Mount Alvand, Ali Sadr Cave~جبل ألوند، كهف علي صدر
+کرمانشاه~Kermanshah~كرمانشاه|فرهنگ کردی، تنبور~Kurdish culture, tanbur~الثقافة الكردية والطنبور|بیستون، طاق بستان~Bisotun, Taq-e Bostan~بيستون، طاق بستان|نان برنجی~Rice cookies~خبز الأرز الحلو|arg|سراب نیلوفر~Niloufar spring~عين نيلوفر
+رشت~Rasht~رشت|خوراک گیلانی~Gilaki cuisine~المطبخ الكيلاني|عمارت شهرداری، موزهٔ روستایی~Municipality building, Rural Museum~مبنى البلدية، المتحف الريفي|کلوچه و برنج~Koloocheh and rice~الكليجة والأرز|arg|جنگل و دریای خزر~Forests and the Caspian~الغابات وبحر قزوين
+اهواز~Ahvaz~الأهواز|فرهنگ جنوب و موسیقی~Southern culture and music~ثقافة الجنوب وموسيقاه|پل سفید~White Bridge~الجسر الأبيض|خرما~Dates~التمر|arg|رود کارون~Karun River~نهر كارون
+بندرعباس~Bandar Abbas~بندر عباس|فرهنگ دریایی~Maritime culture~الثقافة البحرية|معبد هندوها، بازار ماهی~Hindu temple, fish market~المعبد الهندوسي، سوق السمك|ماهی و ادویه~Fish and spices~السمك والتوابل|arg|خلیج فارس و جزیرهٔ هرمز~Persian Gulf, Hormuz Island~الخليج الفارسي وجزيرة هرمز
+گرگان~Gorgan~كركان|فرهنگ ترکمن و طبری~Turkmen and Tabari culture~الثقافة التركمانية والطبرية|بافت قدیم، دیوار گرگان~Old quarter, Great Wall of Gorgan~الحي القديم، سور كركان|ابریشم~Silk~الحرير|arg|جنگل ناهارخوران~Naharkhoran Forest~غابة ناهار خوران
+اردبیل~Ardabil~أردبيل|میراث صفوی~Safavid heritage~التراث الصفوي|بقعهٔ شیخ صفی‌الدین~Sheikh Safi shrine~ضريح الشيخ صفي الدين|عسل~Honey~العسل|ag|سبلان، آبگرم سرعین~Sabalan, Sarein hot springs~جبل سبلان، ينابيع سرعين
+سنندج~Sanandaj~سنندج|موسیقی کردی~Kurdish music~الموسيقى الكردية|عمارت آصف~Asef Mansion~قصر آصف|صنایع چوبی~Woodcraft~المشغولات الخشبية|ag|کوه آبیدر~Mount Abidar~جبل آبيدر
+قزوین~Qazvin~قزوين|خوشنویسی~Calligraphy~فن الخط|عمارت چهلستون، سرای سعدالسلطنه~Chehel Sotoun, Sa’d al-Saltaneh~قصر جهلستون، خان سعد السلطنة|باقلوا~Baklava~البقلاوة|rg|الموت و دریاچهٔ اوان~Alamut, Evan Lake~قلعة ألموت وبحيرة أوان
+زنجان~Zanjan~زنجان|هنر ملیله~Filigree art~فن التخريم الفضي|گنبد سلطانیه، رختشوی‌خانه~Soltaniyeh Dome, old washhouse~قبة السلطانية، المغسلة القديمة|چاقو و ملیله~Knives and filigree~السكاكين والمشغولات الفضية|rg|غار کتله‌خور~Katale Khor Cave~كهف كتله خور
+بوشهر~Bushehr~بوشهر|نی‌انبان و دریانوردی~Bagpipe and seafaring~القربة والملاحة|بافت قدیم ساحلی~Old seaside quarter~الحي الساحلي القديم|خرما و میگو~Dates and shrimp~التمر والروبيان|ag|ساحل خلیج فارس~Persian Gulf coast~ساحل الخليج الفارسي
+خرم‌آباد~Khorramabad~خرم آباد|فرهنگ لری~Lur culture~الثقافة اللرية|قلعهٔ فلک‌الافلاک~Falak-ol-Aflak Castle~قلعة فلك الأفلاك|گلیم~Kilim~البسط|ag|آبشار بیشه~Bisheh waterfall~شلال بيشه`.split('\n').map(x=>x.split('|'));
+const F=[['فرهنگ','Culture','الثقافة',1],['آثار','Sights','المعالم',2],['سوغاتی','Souvenirs','الهدايا التذكارية',3],['راه‌ها','Getting there','طرق الوصول',4],['طبیعت','Nature','الطبيعة',5]];
+const W={a:['هوایی','air','جوًّا'],r:['ریلی','rail','بالقطار'],g:['جاده‌ای','road','برًّا']};
+const val=(x,j,n)=>j===4?[...x[4]].map(c=>W[c][n]).join(n===1?', ':'، '):x[j].split('~')[n];
+const name=x=>x[0].split('~')[k];
+const block=(x,n)=>`<div class="${n?'tr':''}" lang="${['fa','en','ar'][n]}" dir="${n===1?'ltr':'rtl'}"><h2>${x[0].split('~')[n]}</h2>${F.map(f=>`<p><b>${f[n]}:</b> ${n?val(x,f[3],n):words(val(x,f[3],0))}</p>`).join('')}</div>`;
+const view=x=>block(x,0)+block(x,2)+block(x,1);
+const d=new Date(),today=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)%D.length;
+let i=today;
+$('pick').innerHTML=D.map((x,n)=>`<option value="${n}">${name(x)}</option>`).join('');
+const show=n=>{i=(n+D.length)%D.length;$('pick').value=i;$('c').innerHTML=view(D[i])};
+$('pick').onchange=e=>show(+e.target.value);$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);show(today);
+</script></body></html>
