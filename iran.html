@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ایران‌شناسی</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&display=swap">
 <style>:root{--bg:#f4efe6;--ink:#1d1b18;--card:#fbf8f2;--line:#d9d0c0;--acc:#855a17;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#121110;--ink:#ece6d8;--card:#191714;--line:#2c2924;--acc:#d9a95a}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/2 Vazirmatn,Tahoma,sans-serif}main{max-width:40rem;margin:auto;padding:1.5rem 1rem 3rem}
@@ -68,7 +69,28 @@ const IR='44.8,39.7 46.5,38.9 48,39.6 49,37.7 50.2,37.4 51.5,36.7 53.9,36.9 55.4
 const map=g=>{const [x,y]=xy(g[0],g[1]);return `<svg viewBox="-5 0 205 180" role="img" aria-label="${['جایگاه در ایران','Location in Iran','الموقع في إيران'][k]}" style="display:block;width:min(100%,18rem);margin:auto"><polygon points="${IR}" fill="none" stroke="currentColor"/><circle cx="${x}" cy="${y}" r="5" fill="var(--acc)"/></svg>`};
 const pics=g=>[g[2],g[3]].map(t=>`<figure data-t="${t}" style="margin:1rem 0" hidden><img alt="${t}" style="width:100%;border-radius:.4rem"><figcaption dir="ltr"><a target="_blank" rel="noopener">${t} (Wikipedia)</a></figcaption></figure>`).join('');
 const load=()=>document.querySelectorAll('figure[data-t]').forEach(f=>fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(f.dataset.t.replace(/ /g,'_'))).then(r=>r.json()).then(j=>{if(!j.thumbnail)return;f.querySelector('img').src=j.thumbnail.source;f.querySelector('a').href=j.content_urls.desktop.page;f.hidden=false}).catch(()=>{}));
-const view=x=>map(G[D.indexOf(x)])+pics(G[D.indexOf(x)])+block(x,0)+block(x,2)+block(x,1);
+const P=`فروغ فرخزاد، جلال آل‌احمد~Forough Farrokhzad, Jalal Al-e Ahmad~فروغ فرخزاد، جلال آل أحمد
+فردوسی (توس)، اخوان ثالث~Ferdowsi (Tus), Akhavan-Sales~الفردوسي (طوس)، أخوان ثالث
+کمال‌الدین اسماعیل، صائب~Kamal al-Din Esmail, Saeb~كمال الدين إسماعيل، صائب
+سعدی، حافظ~Saadi, Hafez~سعدي، حافظ
+شهریار، پروین اعتصامی~Shahriar, Parvin E’tesami~شهريار، بروين اعتصامي
+وحشی بافقی، فرخی یزدی~Vahshi Bafqi, Farrokhi Yazdi~وحشي البافقي، فرخي اليزدي
+خواجوی کرمانی~Khwaju Kermani~خواجو الكرماني
+سهراب سپهری، محتشم~Sohrab Sepehri, Mohtasham~سهراب سبهري، محتشم
+باباطاهر، ابن‌سینا~Baba Taher, Avicenna~بابا طاهر، ابن سينا
+علی‌محمد افغانی~Ali Mohammad Afghani~علي محمد أفغاني
+هوشنگ ابتهاج، محمد معین~Houshang Ebtehaj, Mohammad Moin~هوشنك ابتهاج، محمد معين
+احمد محمود~Ahmad Mahmoud~أحمد محمود
+ابراهیم منصفی~Ebrahim Monsefi~إبراهيم منصفي
+فخرالدین اسعد گرگانی~Fakhr al-Din As’ad Gorgani~فخر الدين أسعد الكركاني
+شیخ صفی‌الدین~Sheikh Safi al-Din~الشيخ صفي الدين
+مستوره اردلان~Mastoureh Ardalan~مستورة أردلان
+عبید زاکانی~Obeyd Zakani~عبيد الزاكاني
+حسین منزوی~Hossein Monzavi~حسين منزوي
+صادق چوبک، منوچهر آتشی~Sadeq Chubak, Manouchehr Atashi~صادق تشوبك، منوجهر آتشي
+عبدالحسین زرین‌کوب (لرستان)~Abdolhossein Zarrinkoub (Lorestan)~عبد الحسين زرين كوب (لرستان)`.split('\n').map(l=>l.split('~'));
+const more=n=>`<div class="tr"><p><b>${['چهره‌های ادبی و علمی','Literary and scholarly figures','أعلام الأدب والعلم'][k]}:</b> ${P[n][k]}</p><p><b>${['فعالیت','Activity','نشاط'][k]}:</b> ${['دربارهٔ یکی از این نام‌ها سه جمله بنویسید.','Write three sentences about one of these names.','اكتب ثلاث جمل عن أحد هذه الأسماء.'][k]}</p></div>`;
+const view=x=>map(G[D.indexOf(x)])+pics(G[D.indexOf(x)])+block(x,0)+block(x,2)+block(x,1)+more(D.indexOf(x));
 const d=new Date(),today=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)%D.length;
 let i=today;
 $('pick').innerHTML=D.map((x,n)=>`<option value="${n}">${name(x)}</option>`).join('');

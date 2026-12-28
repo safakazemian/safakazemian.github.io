@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>فارسی بیاموزیم</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&display=swap">
 <style>:root{--bg:#f4efe6;--ink:#1d1b18;--card:#fbf8f2;--line:#d9d0c0;--acc:#855a17;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#121110;--ink:#ece6d8;--card:#191714;--line:#2c2924;--acc:#d9a95a}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/2 Vazirmatn,Tahoma,sans-serif}main{max-width:40rem;margin:auto;padding:1.5rem 1rem 3rem}
@@ -9,7 +10,8 @@ article{background:var(--card);border:1px solid var(--line);border-top:4px solid
 h1,main>p:has(button),main>p:has(a:only-child){text-align:center;text-align-last:center}
 </style></head>
 <body><main><p><a href="index.html" id="back"></a></p><h1 id="h"></h1><p id="help"></p>
-<p><button id="prev"></button> <select id="pick"></select> <button id="next"></button></p><article id="c"></article><h2 id="wh" style="margin-top:2.5rem"></h2><p><button id="wprev"></button> <select id="wpick"></select> <button id="wnext"></button></p><article id="wc"></article>
+<p><button id="prev"></button> <select id="pick"></select> <button id="next"></button></p><article id="c"></article><p lang="fa" dir="rtl" style="margin-top:2.5rem">در گفتار روزمره بعضی واژه‌ها کوتاه می‌شوند: «خانه» می‌شود «خونه»، «می‌روم» می‌شود «می‌رم» و «را» می‌شود «رو» یا «ـو». در نوشتهٔ رسمی شکل کامل به کار می‌رود.</p>
+<h2 id="wh" style="margin-top:2.5rem"></h2><p><button id="wprev"></button> <select id="wpick"></select> <button id="wnext"></button></p><article id="wc"></article>
 </main>
 <script>
 const T=['فارسی بیاموزیم', 'Learn Persian', 'لنتعلّم الفارسية'];
@@ -26,7 +28,14 @@ const D=`دانهٔ صبور|پیرمردی دانه‌ای در باغ کاشت
 ساعت ایستاده|ساعت دیواری خانه ایستاد. پدر گفت: «امروز عجله نکنیم.» همه با هم چای نوشیدند و حرف زدند. شب کسی یادش نبود ساعت را درست کند.|The stopped clock. The wall clock stopped. Father said, “Let’s not hurry today.” They all drank tea and talked. At night no one remembered to fix it.|الساعة المتوقفة. توقفت ساعة الحائط. قال الأب: «لا نستعجل اليوم». شرب الجميع الشاي وتحدثوا. وفي الليل لم يتذكر أحد إصلاحها.
 پرنده و پنجره|پرنده‌ای خسته پشت پنجره نشست. رضا برایش آب و دانه گذاشت. پرنده فردا دوباره آمد و آواز خواند. رضا فهمید که دوستی آرام ساخته می‌شود.|The bird and the window. A tired bird sat by the window. Reza left it water and seeds. It came again the next day and sang. Reza learned that friendship is built slowly.|الطائر والنافذة. حطّ طائر متعب عند النافذة. وضع له رضا ماءً وحبوبًا. عاد في الغد وغرّد. فهم رضا أن الصداقة تُبنى على مهل.`.split('\n').map(x=>x.split('|'));
 const name=x=>x[0];
-const view=x=>`<div lang="fa" dir="rtl"><h2>${x[0]}</h2><p>${words(x[1])}</p></div><p class="tr" lang="ar" dir="rtl">${x[3]}</p><p class="tr" lang="en" dir="ltr">${x[2]}</p>`;
+const Q=`دانه، ریشه، جوانه|پیرمرد چه کاشت؟|چرا دانه زود سبز نشد؟
+چتر، غریبه، معلم|مینا چترش را با چه کسی قسمت کرد؟|فردا چه فهمید؟
+نانوایی، همسایه، صبحانه|علی در راه چه کسی را به یاد آورد؟|چرا صبحانه خوشمزه‌تر بود؟
+نامه، نشانی، سلام|سارا نامه را کجا پیدا کرد؟|در پایان چه شد؟
+ساعت، عجله، درست کردن|پدر چه پیشنهادی داد؟|چرا کسی ساعت را درست نکرد؟
+پرنده، دانه، دوستی|رضا برای پرنده چه گذاشت؟|رضا چه فهمید؟`.split('\n').map(l=>l.split('|'));
+const extra=q=>`<div class="tr" lang="fa" dir="rtl"><p><b>سطح:</b> مقدماتی</p><p><b>واژه‌های مهم:</b> ${words(q[0])}</p><p><b>درک مطلب:</b></p><ol><li>${words(q[1])}</li><li>${words(q[2])}</li></ol><p><b>تمرین:</b> با یکی از واژه‌های مهم یک جمله بسازید و بلند بخوانید.</p></div>`;
+const view=x=>`<div lang="fa" dir="rtl"><h2>${x[0]}</h2><p>${words(x[1])}</p></div><p class="tr" lang="ar" dir="rtl">${x[3]}</p><p class="tr" lang="en" dir="ltr">${x[2]}</p>${extra(Q[D.indexOf(x)])}`;
 const d=new Date(),today=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)%D.length;
 let i=today;
 $('pick').innerHTML=D.map((x,n)=>`<option value="${n}">${name(x)}</option>`).join('');
