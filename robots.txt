@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kazemian.github.io/sitemap.xml

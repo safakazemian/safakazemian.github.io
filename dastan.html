@@ -37,15 +37,25 @@ progress{width:100%;accent-color:var(--acc)}
 main p,main li{text-align:justify;text-align-last:start}
 h1,main>p:has(button),main>p:has(a:only-child){text-align:center;text-align-last:center}
 </style>
+<meta name="description" content="راهنمای انتخاب داستان و رمان برای دانشجویان با چند پرسش ساده.">
+<link rel="canonical" href="https://kazemian.github.io/dastan.html">
+<meta property="og:type" content="website"><meta property="og:title" content="چه داستان یا رمانی بخوانم؟"><meta property="og:description" content="راهنمای انتخاب داستان و رمان برای دانشجویان با چند پرسش ساده."><meta property="og:url" content="https://kazemian.github.io/dastan.html"><meta property="og:image" content="https://kazemian.github.io/portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0b0c'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23d9a95a'>ف</text></svg>">
 </head>
 <body>
 <main>
 <p><a href="./" style="color:var(--acc)">بازگشت به سایت</a></p>
+<p class="m" lang="en" dir="ltr">This reading guide is currently available in Persian only.</p><p class="m" lang="ar">دليل القراءة متاح حاليًا بالفارسية فقط.</p>
 <h1>چه داستان یا رمانی بخوانم؟</h1>
 
 <p class="m">به پرسش‌ها پاسخ دهید تا از میان <span id="n"></span> کتاب پیشنهاد بگیرید. این راهنما برای پیشنهاد اولیه است؛ سلیقه و تجربهٔ خواندن شما در انتخاب نهایی اهمیت دارد.</p>
 <p class="m" role="note">رابط پرسش‌نامه در حال حاضر فارسی است. نام نویسنده و معرفی کوتاه هر اثر نمایش داده می‌شود؛ اطلاعات ناشر، مترجم و نوبت چاپ باید بر اساس نسخه‌ای که در دسترس دارید بررسی شود.</p>
-<details id="mine" open><summary>فهرست پیشنهادی من و پیگیری مطالعه</summary>
+
+<form id="f"></form>
+<section id="r" aria-live="polite"></section>
+<p style="margin-top:2rem"><label>جست‌وجو در فهرست (نام کتاب یا نویسنده)<input type="search" id="s"></label></p>
+<div id="sr"></div>
+<details id="mine"><summary>فهرست پیشنهادی من و پیگیری مطالعه</summary>
 <p>برای آغاز، این ۱۸ کتاب را در سه مرحله پیشنهاد می‌دهم. هر کتابی را که خواندید علامت بزنید.</p>
 <p><strong id="pt" aria-live="polite"></strong></p><progress id="pg" max="18" value="0" aria-label="درصد پیشرفت مطالعه"></progress>
 <h3>مرحلهٔ اول: آغاز</h3>
@@ -76,10 +86,6 @@ h1,main>p:has(button),main>p:has(a:only-child){text-align:center;text-align-last
 <li><strong>شازده احتجاب</strong><br>برای تجربهٔ زوال قدرت از درون ذهن. <button type="button" class="sm" data-b="شازده احتجاب" aria-pressed="false">خواندم</button></li>
 </ol>
 </details>
-<form id="f"></form>
-<section id="r" aria-live="polite"></section>
-<p style="margin-top:2rem"><label>جست‌وجو در فهرست (نام کتاب یا نویسنده)<input type="search" id="s"></label></p>
-<div id="sr"></div>
 <button type="button" class="sm" id="clr">پاک کردن فهرست خوانده‌ها</button>
 <article><h3>پس از خواندن</h3>
 <p>در ذهن خود به این سه پرسش پاسخ دهید:</p>

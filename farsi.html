@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>فارسی بیاموزیم</title>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Learn Persian | فارسی بیاموزیم</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&display=swap">
 <style>:root{--bg:#f4efe6;--ink:#1d1b18;--card:#fbf8f2;--line:#d9d0c0;--acc:#855a17;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#121110;--ink:#ece6d8;--card:#191714;--line:#2c2924;--acc:#d9a95a}}
@@ -8,8 +8,12 @@ a{color:var(--acc)}button,select{font:inherit;background:var(--card);color:var(-
 article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);padding:1rem;margin-top:1rem}
 .w{color:inherit;text-decoration:none;border-bottom:1px dotted var(--acc)}.tr{border-top:1px solid var(--line);margin-top:1rem}h2,h3{margin:.3rem 0;color:var(--acc)}main p,main li{text-align:justify;text-align-last:start}
 h1,main>p:has(button),main>p:has(a:only-child){text-align:center;text-align-last:center}
-</style></head>
-<body><main><p><a href="index.html" id="back"></a></p><h1 id="h"></h1><p id="help"></p>
+</style><meta name="description" content="Beginner Persian lessons, short stories and a word a day, with English and Arabic translations.">
+<link rel="canonical" href="https://kazemian.github.io/farsi.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Learn Persian | فارسی بیاموزیم"><meta property="og:description" content="Beginner Persian lessons, short stories and a word a day, with English and Arabic translations."><meta property="og:url" content="https://kazemian.github.io/farsi.html"><meta property="og:image" content="https://kazemian.github.io/portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0b0c'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23d9a95a'>ف</text></svg>">
+</head>
+<body><main><p dir="ltr" style="text-align:center"><a href="?lang=fa">فارسی</a> | <a href="?lang=ar">العربية</a> | <a href="?lang=en">English</a></p><p><a href="index.html" id="back"></a></p><h1 id="h"></h1><p id="help"></p>
 <article id="lesson"><h2>درس نمونه (A1): خانوادهٔ من</h2><p lang="fa" dir="rtl" class="tap">سلام. اسم من نیما است. من دانشجو هستم. خانوادهٔ من چهار نفر است. پدرم معلم است. مادرم پزشک است. خواهرم سارا ده سال دارد. ما در مشهد زندگی می‌کنیم.</p><p lang="ar" dir="rtl">مرحبًا. اسمي نيما. أنا طالب. عائلتي أربعة أفراد. أبي معلّم. أمي طبيبة. أختي سارا عمرها عشر سنوات. نحن نسكن في مشهد.</p><p lang="en" dir="ltr">Hello. My name is Nima. I am a student. There are four people in my family. My father is a teacher. My mother is a doctor. My sister Sara is ten. We live in Mashhad.</p>
 <div style="border:1px dashed var(--acc);border-radius:.4rem;padding:0 .8rem;font-size:.9rem">
 <p lang="fa" dir="rtl">🔊 برای شنیدن تلفظ فارسی، این صفحه را با مرورگر Microsoft Edge باز کنید و به اینترنت وصل باشید.</p>
@@ -26,11 +30,13 @@ h1,main>p:has(button),main>p:has(a:only-child){text-align:center;text-align-last
 </main>
 <script>
 const T=['فارسی بیاموزیم', 'Learn Persian', 'لنتعلّم الفارسية'];
-let L='fa';try{L=localStorage.getItem('lg')||'fa'}catch(e){}
+let L='fa';try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lg')||'fa'}catch(e){}
+if(!['fa','en','ar'].includes(L))L='fa';try{localStorage.setItem('lg',L)}catch(e){}
 const UI={fa:['بازگشت به سایت','روی هر واژه بزنید تا ترجمه‌اش در گوگل ترنسلیت باز شود.','قبلی','بعدی'],en:['Back to site','Tap a Persian word to open it in Google Translate.','Previous','Next'],ar:['العودة إلى الموقع','اضغط على أي كلمة فارسية لترجمتها في ترجمة Google.','السابق','التالي']};
 const k=['fa','en','ar'].indexOf(L),$=id=>document.getElementById(id);
 document.documentElement.lang=L;document.documentElement.dir=L==='en'?'ltr':'rtl';
 $('h').textContent=T[k];$('back').textContent=UI[L][0];$('help').textContent=UI[L][1];$('prev').textContent=UI[L][2];$('next').textContent=UI[L][3];
+const tl=(a,b,c)=>[a,b,c][k];
 const words=t=>t.split(' ').map(w=>`<a class="w" target="_blank" rel="noopener" href="https://translate.google.com/?sl=fa&tl=${L==='ar'?'ar':'en'}&op=translate&text=${encodeURIComponent(w.replace(/[.،؛:!؟«»]/g,''))}">${w}</a>`).join(' ');
 const D=`دانهٔ صبور|پیرمردی دانه‌ای در باغ کاشت. نوه‌اش هر روز پرسید: «چرا سبز نمی‌شود؟» پیرمرد گفت: «دارد ریشه می‌دواند.» بهار که رسید، جوانه‌ای کوچک سر زد.|The patient seed. An old man planted a seed in the garden. Every day his grandchild asked, “Why doesn’t it sprout?” He said, “It is growing roots.” When spring came, a small shoot appeared.|البذرة الصبورة. زرع شيخ بذرة في الحديقة. كان حفيده يسأل كل يوم: «لماذا لا تنبت؟» فقال الشيخ: «إنها تمدّ جذورها». ولما جاء الربيع ظهر برعم صغير.
 چتر آبی|باران تندی می‌بارید. مینا چترش را با زنی غریبه قسمت کرد. هر دو کمی خیس شدند، اما خندیدند. فردا آن زن معلم تازهٔ مینا بود.|The blue umbrella. It was raining hard. Mina shared her umbrella with a stranger. Both got a little wet, but they laughed. The next day the woman was Mina’s new teacher.|المظلة الزرقاء. كان المطر غزيرًا. تقاسمت مينا مظلتها مع امرأة غريبة. ابتلّتا قليلًا لكنهما ضحكتا. وفي الغد كانت المرأة معلمة مينا الجديدة.
@@ -45,7 +51,7 @@ const Q=`دانه، ریشه، جوانه|پیرمرد چه کاشت؟|چرا د
 نامه، نشانی، سلام|سارا نامه را کجا پیدا کرد؟|در پایان چه شد؟
 ساعت، عجله، درست کردن|پدر چه پیشنهادی داد؟|چرا کسی ساعت را درست نکرد؟
 پرنده، دانه، دوستی|رضا برای پرنده چه گذاشت؟|رضا چه فهمید؟`.split('\n').map(l=>l.split('|'));
-const extra=q=>`<div class="tr" lang="fa" dir="rtl"><p><b>سطح:</b> مقدماتی</p><p><b>واژه‌های مهم:</b> ${words(q[0])}</p><p><b>درک مطلب:</b></p><ol><li>${words(q[1])}</li><li>${words(q[2])}</li></ol><p><b>تمرین:</b> با یکی از واژه‌های مهم یک جمله بسازید و بلند بخوانید.</p></div>`;
+const extra=q=>`<div class="tr" lang="fa" dir="rtl"><p><b>${tl('سطح:','Level:','المستوى:')}</b> ${tl('مقدماتی','Beginner','مبتدئ')}</p><p><b>${tl('واژه‌های مهم:','Key words:','المفردات المهمة:')}</b> ${words(q[0])}</p><p><b>${tl('درک مطلب:','Comprehension:','الفهم:')}</b></p><ol><li>${words(q[1])}</li><li>${words(q[2])}</li></ol><p><b>${tl('تمرین:','Practice:','تمرين:')}</b> ${tl('با یکی از واژه‌های مهم یک جمله بسازید و بلند بخوانید.','Make a sentence with one key word and read it aloud.','كوّن جملة بإحدى المفردات واقرأها بصوت عالٍ.')}</p></div>`;
 const view=x=>`<div lang="fa" dir="rtl"><h2>${x[0]}</h2><p>${words(x[1])}</p></div><p class="tr" lang="ar" dir="rtl">${x[3]}</p><p class="tr" lang="en" dir="ltr">${x[2]}</p>${extra(Q[D.indexOf(x)])}`;
 const d=new Date(),today=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)%D.length;
 let i=today;
@@ -107,7 +113,7 @@ $('wh').textContent=['هر روز یک واژه','A word a day','كلمة كل �
 $('wpick').innerHTML=WD.map((x,n)=>`<option value="${n}">${x[0]}</option>`).join('');
 let wi=0;
 const wshow=n=>{wi=(n+WD.length)%WD.length;const x=WD[wi];$('wpick').value=wi;
-$('wc').innerHTML=`<h2 lang="fa" dir="rtl">${words(x[0])}</h2><p><span dir="ltr">${x[1]}</span> <button id="say">🔊</button> <a target="_blank" rel="noopener" href="https://translate.google.com/?sl=fa&tl=en&op=translate&text=${encodeURIComponent(x[0])}">Google Translate</a></p><p>${x[3]} | <span dir="ltr">${x[2]}</span></p><div class="tr" lang="fa" dir="rtl"><p><b>عامیانه:</b> ${words(x[4])}</p><p><b>رسمی:</b> ${words(x[5])}</p></div><p lang="ar" dir="rtl">${x[7]}</p><p lang="en" dir="ltr">${x[6]}</p>`;
+$('wc').innerHTML=`<h2 lang="fa" dir="rtl">${words(x[0])}</h2><p><span dir="ltr">${x[1]}</span> <button id="say">🔊</button> <a target="_blank" rel="noopener" href="https://translate.google.com/?sl=fa&tl=en&op=translate&text=${encodeURIComponent(x[0])}">Google Translate</a></p><p>${x[3]} | <span dir="ltr">${x[2]}</span></p><div class="tr" lang="fa" dir="rtl"><p><b>${tl('عامیانه:','Colloquial:','العامية:')}</b> ${words(x[4])}</p><p><b>${tl('رسمی:','Formal:','الفصحى الرسمية:')}</b> ${words(x[5])}</p></div><p lang="ar" dir="rtl">${x[7]}</p><p lang="en" dir="ltr">${x[6]}</p>`;
 $('say').onclick=()=>{const v=window.speechSynthesis&&speechSynthesis.getVoices().find(v=>v.lang.startsWith('fa'));if(!v){$('say').textContent=['صدای فارسی در این دستگاه نیست','No Persian voice on this device','لا يوجد صوت فارسي'][k];return}const u=new SpeechSynthesisUtterance(x[4]);u.voice=v;u.lang=v.lang;speechSynthesis.speak(u)}};
 if(window.speechSynthesis)speechSynthesis.getVoices();
 $('wpick').onchange=e=>wshow(+e.target.value);$('wprev').onclick=()=>wshow(wi-1);$('wnext').onclick=()=>wshow(wi+1);
@@ -115,4 +121,6 @@ const now=new Date();wshow(Math.floor((now-now.getTimezoneOffset()*6e4)/864e5));
 </script><script>
 document.querySelectorAll('#lesson .tap').forEach(e=>e.innerHTML=words(e.textContent));
 $('listen').onclick=()=>{const s=window.speechSynthesis,v=s&&s.getVoices().find(v=>v.lang.startsWith('fa'));if(!v){$('listen').textContent='صدای فارسی در این دستگاه نیست';return}const u=new SpeechSynthesisUtterance(document.querySelector('#lesson .tap').textContent);u.voice=v;u.lang=v.lang;u.rate=.8;s.cancel();s.speak(u)};
+const H={'درس نمونه (A1): خانوادهٔ من':['Sample lesson (A1): My family','درس نموذجي (A1): عائلتي'],'واژه‌ها':['Words','المفردات'],'دستور':['Grammar','القواعد'],'درک مطلب':['Comprehension','الفهم'],'نوشتن':['Writing','الكتابة'],'آزمون':['Quiz','اختبار'],'پاسخ':['Answer','الإجابة'],'🔊 شنیدن متن':['🔊 Listen','🔊 استمع']};
+if(k)document.querySelectorAll('#lesson h2,#lesson h3,#lesson summary,#listen').forEach(e=>{const v=H[e.textContent];if(v)e.textContent=v[k-1]});
 </script></body></html>
