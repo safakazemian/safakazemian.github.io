@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://kazemian.github.io/sitemap.xml
+
+Sitemap: https://safakazemian.github.io/sitemap.xml
